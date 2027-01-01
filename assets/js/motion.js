@@ -43,9 +43,9 @@
     );
   };
   const groups = [
-    [".section h2, .prose h2, .site-foot h2, .hero h1, .page-head h1", "words"],
-    [".ledger tbody tr, .item, .job, .cols > div, .feature > :first-child, .facts > div, .study tbody tr, .split > :first-child", "rise"],
-    [".shot, .dash .zoom, .prose figure .zoom", "wipe"],
+    [".section h2, .area h2, .prose h2, .site-foot h2, .hero h1, .page-head h1", "words"],
+    [".ledger tbody tr, .item, .job, .cols > div, .feature > :first-child, .facts > div, .study tbody tr, .areas li, .area-head, .card h3, .card p", "rise"],
+    [".shot, .pic, .prose figure .zoom", "wipe"],
     [".bars, .ci", "grow"],
     [".pipe", "flow"],
   ];
@@ -90,7 +90,7 @@
 
   /* ---------- Images lean toward the pointer ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches)
-    document.querySelectorAll(".dash .zoom, .shot").forEach((el) => {
+    document.querySelectorAll(".pic, .shot").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
