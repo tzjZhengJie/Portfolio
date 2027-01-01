@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=c646a0da">
+  <link rel="stylesheet" href="/assets/css/site.css?v=0230f35c">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
@@ -23,6 +23,7 @@
     }</script>
   <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
   <script src="/assets/js/did.js?v=1aff28e3" defer></script>
+  <script src="/assets/js/map.js?v=7d8f6b37" defer></script>
   <script src="/assets/js/motion.js?v=bb7c95e2" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
@@ -45,11 +46,157 @@
 <section class="page-head wrap">
   <h1>What would have happened otherwise?</h1>
   <p class="lede">That is the question behind causal inference. You only ever see the world where the change happened, so you have to build a credible version of the one where it didn’t.</p>
+  <nav class="index" aria-label="Projects on this page">
+    <a href="#northern-shift"><b>Northern Shift</b><span>Did a new hospital pull patients away?</span></a>
+    <a href="#drift-lab"><b>Drift Lab</b><span>Set a true effect, then try to fool the estimate</span></a>
+    <a href="#gate-30"><b>Gate 30</b><span>Does moving a game’s first gate lose players?</span></a>
+    <a href="#exposure-trap"><b>Exposure Trap</b><span>Do more ads sell more, or do buyers just see more ads?</span></a>
+    <a href="#influencer-blind-spot"><b>Influencer Blind Spot</b><span>Why the most active users were the wrong target</span></a>
+  </nav>
 </section>
 
-<section class="wrap section" aria-labelledby="try">
+<section class="wrap section" aria-labelledby="northern-shift">
+  <h2 id="northern-shift"><a class="tag" href="#northern-shift">Northern Shift</a></h2>
+  <p class="question">Did a new hospital pull patients away? Watch how a map of Singapore turns into an experiment.</p>
+  <div class="map" data-map>
+    <div>
+      <div class="map-view">
+        <svg viewBox="0 0 1145 709" role="img" aria-label="Map of Singapore. The northern areas nearest Woodlands Hospital are the treatment group and the rest of the island is the comparison group.">
+        <path class="isle" d="M965 47L990 56L989 59L983 62L974 64L958 58L958 55ZM1067 2L1074 3L1136 25L1138 28L1131 38L1131 42L1142 69L1127 93L1123 97L1059 114L1061 110L1069 97L1068 93L1002 69L1001 66L1008 55L1008 52L988 44L986 41L999 22L1002 20ZM765 95L771 95L792 103L798 103L889 79L907 86L904 92L899 95L866 105L861 108L850 124L825 130L780 114L774 114L751 119L728 111L729 107L733 104ZM271 542L274 543L276 547L275 549L272 549L266 545ZM249 544L254 546L251 553L240 556L234 552L236 549ZM659 532L661 534L657 539L654 538L655 537ZM258 562L264 563L263 565L259 566ZM584 528L611 537L633 532L640 527L648 529L649 532L633 555L631 559L628 560L566 537L564 535L565 534ZM269 576L273 578L276 589L233 601L226 601L236 586ZM281 597L284 599L287 607L275 612L270 617L267 617L260 614L261 611L268 601ZM309 610L313 612L315 621L302 625L295 623L287 620L288 616ZM668 559L679 562L680 566L677 567L669 564L667 561ZM653 568L663 572L664 576L661 577L648 572L649 570ZM329 600L332 600L335 605L347 610L343 619L336 621L333 620L326 603L326 601Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M760 431L721 454L706 487L705 494L717 492L727 489L747 461L777 436Z"/>
+        <path class="sector" data-near="sgh" data-before="changi" d="M793 412L783 430L780 433L767 430L763 429Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M728 393L770 394L795 407L784 414L759 428L728 410Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M727 412L756 431L720 452L702 453L684 453L681 440L691 442L723 431Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M615 445L655 453L677 441L680 453L677 457L668 465L633 473L613 449Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M683 455L718 455L707 478L704 483L671 467L672 464Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M635 475L669 468L702 485L702 492L701 496L696 497L647 489Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M622 462L644 490L693 499L696 511L686 516L680 517L637 507L624 507L614 481Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M585 486L611 482L620 508L605 508L587 509L577 513L568 496Z"/>
+        <path class="sector" data-near="sgh" data-before="nuh" d="M515 494L551 489L565 497L574 514L570 517L553 525L544 524L542 520L540 518L516 509Z"/>
+        <path class="sector" data-near="nuh" data-before="sgh" d="M426 474L510 488L512 493L514 510L539 520L540 522L539 524L481 515L472 504L430 498Z"/>
+        <path class="sector" data-near="nuh" data-before="ntfgh" d="M405 428L409 430L410 442L422 471L427 498L391 493L379 488L367 477L351 479L348 478L352 445Z"/>
+        <path class="sector" data-near="nuh" data-before="ntfgh" d="M414 444L434 444L470 451L503 474L509 484L507 485L426 471Z"/>
+        <path class="sector" data-near="nuh" data-before="sgh" d="M507 434L547 467L546 469L512 485L506 473L473 450Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M559 456L571 455L582 485L566 494L552 487L541 488L515 492L513 488L548 471Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M573 453L610 450L620 460L614 474L611 480L585 484Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M635 419L676 438L657 450L653 450L616 443L615 432Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M641 407L661 411L684 408L692 416L693 436L693 439L691 440L680 438L637 417Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M703 388L726 394L722 428L707 434L696 438L696 417L685 406Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M654 379L660 377L699 387L684 404L682 406L662 409L643 405Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M623 368L651 378L640 404L630 403L610 397L598 384L612 372Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M595 386L609 400L637 406L633 417L616 428L613 429L612 422L609 420L583 412L578 392Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M582 415L608 422L610 424L613 443L609 447L594 449L573 451L563 426Z"/>
+        <path class="sector" data-near="sgh" data-before="ttsh" d="M512 431L545 434L560 427L570 449L568 452L556 455L548 464L510 433Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M580 412L575 392L554 385L528 397L520 413L514 429L544 432L578 415Z"/>
+        <path class="sector" data-near="ttsh" data-before="nuh" d="M473 399L525 397L512 424L511 429L490 439L469 428L468 425Z"/>
+        <path class="sector" data-near="nuh" data-before="ttsh" d="M433 399L470 399L466 427L487 441L481 444L470 449L435 441L434 439L443 428L443 426L431 402Z"/>
+        <path class="sector" data-near="ttsh" data-before="nuh" d="M490 342L510 345L499 365L509 395L472 396L447 397L445 360Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M546 343L528 346L513 345L502 364L513 395L526 395L537 390L552 383L551 365L572 353L581 336Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M572 356L600 358L610 369L609 372L595 383L588 386L576 390L555 383L554 366Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M584 335L633 324L642 324L652 342L650 344L643 346L600 355L575 354Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M603 357L654 345L677 353L672 360L659 374L654 376L624 366L613 369Z"/>
+        <path class="sector" data-near="ttsh" data-before="sgh" d="M680 355L715 368L720 377L717 389L706 386L662 375Z"/>
+        <path class="sector" data-near="ttsh" data-before="sengkang" d="M678 324L713 327L707 355L705 362L681 353Z"/>
+        <path class="sector" data-near="ttsh" data-before="sengkang" d="M625 313L638 314L666 304L675 323L677 341L678 351L656 343L646 324L642 322L631 322Z"/>
+        <path class="sector" data-near="sengkang" data-before="ttsh" d="M682 284L721 293L714 325L710 325L677 321L669 303L678 299Z"/>
+        <path class="sector" data-near="sengkang" data-before="changi" d="M757 283L760 300L745 331L716 337L714 336L725 292Z"/>
+        <path class="sector" data-near="sengkang" data-before="ttsh" d="M713 339L746 334L766 353L750 357L722 375L718 367L708 363Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M753 358L768 356L769 392L746 391L721 390L722 378Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M762 302L816 329L791 342L770 352L749 334L748 331Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M790 272L803 275L802 296L819 305L829 315L819 328L807 322L763 300L760 282Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M819 331L845 345L809 365L782 349Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M779 350L806 367L801 390L802 393L808 397L799 404L796 405L772 391L771 355Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M885 323L894 334L882 358L853 364L812 394L809 395L803 390L810 367L850 345Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M832 316L872 311L883 321L869 330L849 343L846 343L821 329Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M878 279L905 294L935 293L937 294L932 301L939 317L912 322L897 332L891 326L874 309L832 314L821 304L837 293L872 287Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M819 269L875 279L871 285L850 289L836 291L819 302L806 296L804 294L806 276Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M921 223L959 247L995 248L1002 259L990 288L987 289L983 283L977 284L955 309L950 314L942 316L935 301L940 296L939 292L935 291L906 292L879 277Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M951 129L987 126L997 148L981 157L961 237L958 244L923 221L965 166Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M933 131L948 129L962 165L921 219L913 214L892 200L875 174L904 164Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M774 177L873 175L889 200L866 208L808 226L774 210L764 209L758 186Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M891 202L919 221L877 276L823 267L818 267L805 272L794 241L794 238L808 229Z"/>
+        <path class="sector" data-near="sengkang" data-before="changi" d="M755 188L762 211L772 212L805 227L804 229L792 238L791 240L802 273L789 270L723 291L707 288L682 282L687 259L670 247L671 234L715 224L717 226L723 240L727 242L731 241L741 227L733 212Z"/>
+        <path class="sector" data-near="sengkang" data-before="changi" d="M711 187L753 185L730 212L738 229L728 240L725 238L719 224L716 222L670 231L668 235L667 247L679 255L684 260L676 297L670 301L666 300L653 232L653 212L666 199Z"/>
+        <path class="sector" data-near="sengkang" data-before="ttsh" d="M651 234L664 302L643 310L646 304L644 301L619 294L626 250Z"/>
+        <path class="sector" data-near="ttsh" data-before="ktph" d="M576 234L645 234L624 249L616 293L617 296L620 297L642 302L642 305L639 311L623 310L591 293L554 298L543 291L538 274L552 249Z"/>
+        <path class="sector" data-near="ttsh" data-before="ktph" d="M535 276L540 293L552 300L591 295L621 312L628 323L528 344L490 340L443 357L412 354L410 352L402 329L466 320L469 317L473 306L493 300Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M410 356L368 367L373 386L411 401L433 397L442 397L445 394L442 360Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M363 375L366 376L371 388L409 402L428 400L440 427L431 439L431 441L413 441L410 428L406 426L399 428L350 443L330 430L324 416L339 417L362 409L364 407L364 404L355 390Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M260 409L321 416L329 432L349 445L346 479L351 481L365 479L377 490L375 492L375 500L364 502L304 509L304 498L294 456L291 452L278 449L278 444L286 440L288 436L285 433L266 428L259 412Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M245 433L264 430L285 436L284 438L275 444L276 450L278 452L291 455L301 499L301 509L287 510L255 507L246 509L216 467L218 455L237 449Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M211 469L215 470L243 510L229 524L166 550L141 541L132 545L129 549L131 551L151 561L151 564L141 576L85 555L113 499L164 486Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M30 407L69 398L89 409L98 422L119 422L123 420L123 414L124 412L150 405L155 394L183 394L185 396L140 462L139 465L149 474L172 469L176 466L177 454L195 440L215 455L212 466L163 483L111 497L83 554L47 541L42 541L38 545L35 550L36 554L98 597L56 644L56 648L116 690L118 693L114 695L45 688L3 606L5 471Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M254 341L264 343L273 363L269 377L282 409L262 407L258 408L256 412L263 428L242 432L234 449L218 453L200 439L196 438L192 439L182 447L173 455L173 465L171 467L151 472L143 465L142 463L188 395L235 369L240 352Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M317 334L323 343L316 349L316 353L340 389L353 392L361 404L360 407L339 415L323 414L285 409L276 387L309 354L310 352L305 341Z"/>
+        <path class="sector" data-near="ntfgh" data-before="nuh" d="M364 368L326 330L320 333L325 344L319 350L318 352L343 388L352 388L359 375L364 373Z"/>
+        <path class="sector" data-near="ntfgh" data-before="woodlands" d="M292 288L302 293L307 294L329 288L339 279L343 279L352 285L361 310L398 329L406 350L406 355L367 365L365 365L328 327L302 312Z"/>
+        <path class="sector" data-near="ntfgh" data-before="woodlands" d="M288 287L300 313L324 328L303 339L306 353L275 384L272 377L273 373L276 363L266 341L264 339L255 339L239 313L227 307Z"/>
+        <path class="sector" data-near="ntfgh" data-before="woodlands" d="M211 305L236 313L251 338L251 340L237 352L234 366L187 393L153 393L149 404L123 411L120 414L120 420L110 421L99 420L91 408L71 397L119 359L122 360L130 369L153 372L204 326Z"/>
+        <path class="sector" data-near="ntfgh" data-before="woodlands" d="M42 304L73 310L115 296L143 305L162 294L202 289L208 303L203 324L160 363L152 370L149 370L131 367L124 358L118 357L69 396L31 405L39 383L27 344L45 322Z"/>
+        <path class="sector" data-near="woodlands" data-before="ntfgh" d="M138 213L166 211L208 221L223 237L223 258L203 287L162 291L143 303L130 299L113 294L73 308L42 302L41 298L89 266L113 230Z"/>
+        <path class="sector" data-near="woodlands" data-before="ntfgh" d="M242 226L253 230L261 253L286 268L377 240L412 247L413 249L401 267L364 279L353 282L344 277L340 276L328 286L306 292L287 284L224 306L212 302L205 288L225 260L226 237Z"/>
+        <path class="sector" data-near="woodlands" data-before="ktph" d="M386 139L397 146L404 145L405 148L375 239L287 266L263 251L256 230L252 227L242 224L225 235L212 220L272 207L288 178L301 167L351 166L378 152L379 148L375 145L375 142Z"/>
+        <path class="sector" data-near="woodlands" data-before="ktph" d="M403 165L436 173L449 191L449 193L436 200L429 219L426 221L387 212Z"/>
+        <path class="sector" data-near="woodlands" data-before="ktph" d="M405 100L428 104L432 102L437 97L447 98L453 103L464 99L493 105L447 145L469 179L464 222L449 217L432 219L438 202L452 194L452 191L448 185L438 171L404 163L408 148L408 145L404 143L398 143L388 137L372 141L372 145L376 149L376 151L350 164L304 165L366 114Z"/>
+        <path class="sector" data-near="ktph" data-before="woodlands" d="M496 106L511 110L508 115L510 119L525 118L558 139L559 141L554 154L559 163L548 195L529 214L500 212L497 215L488 232L474 235L467 223L471 178L450 145Z"/>
+        <path class="sector" data-near="woodlands" data-before="ktph" d="M386 214L425 223L449 219L464 225L472 236L468 269L493 296L471 305L465 318L431 323L400 327L363 308L355 285L403 269L416 249L412 244L378 238Z"/>
+        <path class="sector" data-near="ktph" data-before="ttsh" d="M501 214L526 216L522 224L523 227L549 249L536 273L514 285L496 295L471 269L475 238L491 233Z"/>
+        <path class="sector" data-near="ktph" data-before="sengkang" d="M563 162L599 153L626 162L650 154L680 162L667 179L663 196L647 198L591 200L540 215L532 215L550 197Z"/>
+        <path class="sector" data-near="sengkang" data-before="ktph" d="M530 217L541 217L592 202L659 199L651 211L651 221L651 230L649 232L576 232L551 246L525 225Z"/>
+        <path class="sector" data-near="changi" data-before="sengkang" d="M998 150L1000 156L1004 157L1081 158L1083 159L1077 234L1079 236L1083 237L1101 234L1102 236L1103 243L1088 250L1085 261L1058 266L1055 268L1045 285L1018 281L994 288L1004 260L997 247L993 245L961 245L984 158Z"/>
+        <path class="sector" data-near="sengkang" data-before="changi" d="M702 130L713 128L727 150L757 163L748 177L750 183L714 184L667 196L669 181L686 158L687 145Z"/>
+        </svg>
+        <span class="area-name north">Treatment</span><span class="area-name rest">Comparison</span>
+      </div>
+      <ul class="map-key"><li><i class="mark ours"></i>SingHealth hospital</li><li><i class="mark"></i>Other public hospital</li><li><button class="map-pause" type="button" hidden>Pause motion</button></li></ul>
+    </div>
+    <div>
+      <ol class="map-steps">
+        <li><h3>Every hospital has its own pull</h3><p>Most people go to the emergency department closest to home. Pick a hospital to see the area it draws from.</p></li>
+        <li><h3>Before Woodlands opened</h3><p>Patients in the north travelled further. Some of them came to SingHealth hospitals.</p></li>
+        <li><h3>A hospital opens in the north</h3><p>The closest choice changes for the north and for nobody else. Some patients stop making the longer trip.</p></li>
+        <li><h3>The map becomes an experiment</h3><p>The north is the treatment group and the rest of the island is the comparison group. Only visits to SingHealth hospitals count. The gap that opens up is the effect.</p></li>
+      </ol>
+      <figure class="map-chart">
+        <figcaption><b>Visits to SingHealth emergency departments</b><span>From the north</span> <span>From everywhere else</span></figcaption>
+        <div class="map-plot"></div>
+      </figure>
+    </div>
+    <p class="map-note">This is an illustration. The dots and the chart are simulated, with the drop set to the 30% I estimated. They are not patient records. Each area is a postal sector matched to its nearest general hospital with a 24-hour emergency department, and the study’s own boundaries may differ.</p>
+  </div>
+  <div class="case">
+    <dl class="facts">
+      <div><dt>Where</dt><dd>SingHealth, Strategy Management Analytics</dd></div>
+      <div><dt>Data</dt><dd>About 450,000 emergency visits over about four years</dd></div>
+      <div><dt>Method</dt><dd>Difference-in-differences with a negative control</dd></div>
+      <div><dt>Audience</dt><dd>Senior leadership</dd></div>
+    </dl>
+    <div class="prose">
+      <p class="note"><strong>The strongest evidence points to a drop of about 30%.</strong> That is the fall in attendance by critical-triage walk-ins from Singapore’s northern region after a competing hospital opened.</p>
+      <h2>The problem</h2>
+      <p>A competing hospital opened and leadership needed to know how much emergency demand had moved. Comparing attendance before and after could not answer that, because primary-care alternatives can also draw patients away from an emergency department.</p>
+      <h2>Building a comparison group</h2>
+      <p>Nobody randomises where a hospital opens, so I used geography. Each patient’s nearest emergency department placed them in the treatment group or the control group. The control group shows what would have happened in the north if nothing had opened.</p>
+      <h2>Separating the explanations</h2>
+      <p>I then split visits by how the patient came to be there. Each group carries different information about the cause.</p>
+      <table class="study stack">
+        <thead><tr><th scope="col">Visits</th><th scope="col">Who picks the hospital</th><th scope="col">Could primary care explain a drop?</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Critical walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Strongest evidence</td></tr>
+          <tr><th scope="row">Other walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">Yes</td><td data-l="Role">Mixed signal</td></tr>
+          <tr><th scope="row">Ambulance arrivals</th><td data-l="Who picks the hospital">Ambulance routing</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Negative control</td></tr>
+        </tbody>
+      </table>
+      <p>Critical-triage walk-ins chose where to go, and a clinic was never a realistic substitute. A fall in that group is hard to explain by anything except the new hospital.</p>
+      <h2>What leadership did with it</h2>
+      <p>The shift came to around 1% of total weekly emergency volume. I briefed senior leadership on it, and the finding informed emergency capacity strategy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="drift-lab">
   <div class="intro-grid">
-    <h2 id="try">Try to fool the estimate</h2>
+    <div><h2 id="drift-lab"><a class="tag" href="#drift-lab">Drift Lab</a></h2><p class="question">Try to fool the estimate.</p></div>
     <div>
       <p>This simulated business has two groups, and something happens to one of them after week 30. You set the true effect. Three common methods then try to recover it without knowing your answer.</p>
       <p>Raise the shared trend and the before-and-after comparison goes wrong. Make the groups drift apart and difference-in-differences goes wrong too.</p>
@@ -92,49 +239,28 @@
       </details>
     </div>
   </div>
-  <noscript><p class="note">The simulator needs JavaScript. The case study below does not.</p></noscript>
+  <noscript><p class="note">The simulator needs JavaScript. The rest of the page does not.</p></noscript>
 </section>
 
-<section class="wrap section" aria-labelledby="ed">
-  <h2 id="ed">Did a new hospital pull patients away?</h2>
-  <div class="case">
-    <dl class="facts">
-      <div><dt>Where</dt><dd>SingHealth, Strategy Management Analytics</dd></div>
-      <div><dt>Data</dt><dd>About 450,000 emergency visits over about four years</dd></div>
-      <div><dt>Method</dt><dd>Difference-in-differences with a negative control</dd></div>
-      <div><dt>Audience</dt><dd>Senior leadership</dd></div>
-    </dl>
-    <div class="prose">
-      <p class="note"><strong>The strongest evidence points to a drop of about 30%.</strong> That is the fall in attendance by critical-triage walk-ins from Singapore’s northern region after a competing hospital opened.</p>
-      <h2>The problem</h2>
-      <p>A competing hospital opened and leadership needed to know how much emergency demand had moved. Comparing attendance before and after could not answer that, because primary-care alternatives can also draw patients away from an emergency department.</p>
-      <h2>Building a comparison group</h2>
-      <p>Nobody randomises where a hospital opens, so I used geography. Each patient’s nearest emergency department placed them in the treatment group or the control group. The control group shows what would have happened in the north if nothing had opened.</p>
-      <h2>Separating the explanations</h2>
-      <p>I then split visits by how the patient came to be there. Each group carries different information about the cause.</p>
-      <table class="study stack">
-        <thead><tr><th scope="col">Visits</th><th scope="col">Who picks the hospital</th><th scope="col">Could primary care explain a drop?</th><th scope="col">Role</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Critical walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Strongest evidence</td></tr>
-          <tr><th scope="row">Other walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">Yes</td><td data-l="Role">Mixed signal</td></tr>
-          <tr><th scope="row">Ambulance arrivals</th><td data-l="Who picks the hospital">Ambulance routing</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Negative control</td></tr>
-        </tbody>
-      </table>
-      <p>Critical-triage walk-ins chose where to go, and a clinic was never a realistic substitute. A fall in that group is hard to explain by anything except the new hospital.</p>
-      <h2>What leadership did with it</h2>
-      <p>The shift came to around 1% of total weekly emergency volume. I briefed senior leadership on it, and the finding informed emergency capacity strategy.</p>
-    </div>
-  </div>
-</section>
+<section class="wrap" aria-labelledby="gate-30"><div class="named">
+  <h2 id="gate-30"><a class="tag" href="#gate-30">Gate 30</a></h2>
+  <p class="question">Does moving a game’s first gate lose players?</p>
+  <p>Cookie Cats players were split at random between two versions, so the comparison group comes for free. What remains is judging how large and how certain the difference is.</p>
+  <p><a href="/gameab">Read the Cookie Cats gate test</a></p>
+</div></section>
 
-<section class="wrap section" aria-labelledby="more">
-  <h2 id="more">The same question in other work</h2>
-  <div class="items">
-    <article class="item"><p class="muted">When you can randomise</p><div><h3><a href="/gameab">Cookie Cats gate test</a></h3><p>Players were split between two versions, so the comparison group comes for free. What remains is judging how large and how certain the difference is.</p></div></article>
-    <article class="item"><p class="muted">When exposure isn’t random</p><div><h3><a href="/introab">Marketing ads test</a></h3><p>Ads against public service announcements is a clean comparison. How many ads each person saw is not, even though the correlation is much stronger.</p></div></article>
-    <article class="item"><p class="muted">When a group is confounded</p><div><h3>Binance campaign targeting</h3><p>Users who followed the most accounts looked like the obvious target. Influencer accounts confounded that tier, so I excluded it and prioritised the medium-follow group.</p></div></article>
-  </div>
-</section>
+<section class="wrap" aria-labelledby="exposure-trap"><div class="named">
+  <h2 id="exposure-trap"><a class="tag" href="#exposure-trap">Exposure Trap</a></h2>
+  <p class="question">Do more ads sell more, or do buyers just see more ads?</p>
+  <p>Ads against public service announcements is a clean comparison. How many ads each person saw is not, even though the correlation is much stronger.</p>
+  <p><a href="/introab">Read the marketing ads test</a></p>
+</div></section>
+
+<section class="wrap" aria-labelledby="influencer-blind-spot"><div class="named">
+  <h2 id="influencer-blind-spot"><a class="tag" href="#influencer-blind-spot">Influencer Blind Spot</a></h2>
+  <p class="question">Why were the most active users the wrong target?</p>
+  <p>In a Binance campaign, users who followed the most accounts looked like the obvious choice. Influencer accounts confounded that tier, so I excluded it and prioritised the medium-follow group.</p>
+</div></section>
   </main>
   <footer class="site-foot">
     <div class="wrap">
