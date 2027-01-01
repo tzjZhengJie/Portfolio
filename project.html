@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work by Chris Tan Zheng Jie</title>
-  <meta name="description" content="Causal inference, A/B tests, AI pipelines and dashboards by data analyst Chris Tan Zheng Jie.">
+  <meta name="description" content="Causal inference, experiments, AI pipelines, statistics and dashboards by data analyst Chris Tan Zheng Jie.">
   <link rel="canonical" href="https://chriszj.com/project">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Work by Chris Tan Zheng Jie">
-  <meta property="og:description" content="Causal inference, A/B tests, AI pipelines and dashboards by data analyst Chris Tan Zheng Jie.">
+  <meta property="og:description" content="Causal inference, experiments, AI pipelines, statistics and dashboards by data analyst Chris Tan Zheng Jie.">
   <meta property="og:url" content="https://chriszj.com/project">
   <meta property="og:image" content="https://chriszj.com/images/social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +18,7 @@
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) document.documentElement.classList.add("motion");</script>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/areas.js" defer></script>
   <script src="/assets/js/motion.js" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
@@ -39,55 +40,51 @@
   <main id="main">
 <section class="page-head wrap">
   <h1>Work</h1>
-  <p class="lede">Experiments, AI pipelines and dashboards, from my jobs and from independent projects.</p>
-  <nav class="jump" aria-label="On this page"><a href="#statistics">Causal inference and statistics</a><a href="#ai">AI and machine learning</a><a href="#dashboards">Dashboards</a></nav>
+  <p class="lede">Pick an area to see only those projects.</p>
+  <nav class="picker" aria-label="Areas of work">
+    <ul class="areas">
+      <li><a href="#causal"><svg viewBox="0 0 48 32" aria-hidden="true"><path class="g" d="M24 9L44 6V24L24 22Z"/><path d="M4 12L14 9 24 9V22L44 24"/><path class="d" d="M24 9L44 6"/></svg><b>Causal inference and experiments</b><span>Did it work, and how sure are we?</span><small>3 projects</small></a></li>
+      <li><a href="#ai"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M8 16L24 6 40 16 24 26Z"/><circle cx="8" cy="16" r="4"/><circle cx="24" cy="6" r="4"/><circle cx="40" cy="16" r="4"/><circle class="e" cx="24" cy="26" r="4"/></svg><b>AI and machine learning</b><span>Language models with checks around them</span><small>2 projects</small></a></li>
+      <li><a href="#statistics"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 27C16 27 16 5 24 5S32 27 44 27"/><path class="d" d="M24 5V27"/></svg><b>Metrics and statistics</b><span>What a number can and can’t tell you</span><small>2 projects</small></a></li>
+      <li><a href="#dashboards"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 28H44"/><path d="M10 28V18M19 28V8M28 28V14"/><path class="e" d="M37 28V4"/></svg><b>Dashboards</b><span>Tableau, Power BI and Excel</span><small>4 projects</small></a></li>
+    </ul>
+    <a class="every" href="#all" aria-current="true">Show all 11 projects</a>
+  </nav>
+  <p class="visually-hidden" role="status" id="picked"></p>
 </section>
-
-<section class="wrap section" id="statistics">
-  <h2>Causal inference and statistics</h2>
-  <div class="items">
-    <article class="item"><p class="muted">SingHealth</p><div><h3><a href="/causal-inference">Did a new hospital pull patients away?</a></h3><p>A quasi-experiment on about 450,000 emergency visits. The strongest evidence was a drop of about 30% among critical-triage walk-ins from the north.</p><p class="tools">Difference-in-differences, negative control</p></div></article>
-    <article class="item"><p class="muted">SingHealth</p><div><h3>A long-stay flag nobody could act on</h3><p>Across more than 1,500 patients and 24 weekly snapshots, about 96% of those flagged for staying over 21 days were unfit throughout. I built an unfit score, the share of observed weeks a patient was unfit, and compared the flag with the Ministry of Health definition of over 14 days and fit. The work went to the C-suite and supported the decision to sunset the metric.</p><p class="tools">Segmentation, metric design</p></div></article>
-    <article class="item"><div class="shot"><img src="/images/work/gameab-bootstrap.webp" width="613" height="453" alt="Two bootstrap distributions of day-one retention, with gate 30 to the right of gate 40" loading="lazy"></div><div><h3><a href="/gameab">Moving a game’s first gate from level 30 to 40</a></h3><p>An A/B test on 90,189 Cookie Cats players. The later gate lowered seven-day retention by 0.8 percentage points.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
-    <article class="item"><div class="shot"><img src="/images/work/introab-distributions.webp" width="1012" height="478" alt="Histograms of total ads seen and the hour with the most ads" loading="lazy"></div><div><h3><a href="/introab">Do ads convert better than public service announcements?</a></h3><p>Ads raised the odds of converting by about 24%. Timing mattered too, but only weakly.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
-    <article class="item"><div class="shot"><img src="/images/work/crime-heatmap.webp" width="1046" height="928" alt="Correlation heatmap of state-level variables" loading="lazy"></div><div><h3><a href="/Crimerate">What moves with assault rates across US states?</a></h3><p>A correlation study of state demographics, climate and crime, with the limits of correlation spelled out.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
+<div class="wrap" id="all" data-areas>
+<section class="area" id="causal" aria-labelledby="h-causal">
+  <div class="area-head"><h2 id="h-causal">Causal inference and experiments</h2></div>
+  <div class="cards">
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of two lines that move together until one drops away"><path class="g" d="M170 62L200 54 230 60 260 48 290 52V122L260 116 230 128 200 120 170 126Z"/><path class="c" d="M30 158L60 150 90 154 120 144 150 148 170 142 200 134 230 140 260 130 290 134"/><path class="a" d="M30 82L60 72 90 78 120 66 150 70 170 126 200 120 230 128 260 116 290 122"/><path class="a d" d="M150 70L170 62 200 54 230 60 260 48 290 52"/></svg></div><h3><a href="/causal-inference">Did a new hospital pull patients away?</a></h3><p>A quasi-experiment on about 450,000 emergency visits at SingHealth. Critical walk-ins from the north fell by about 30%.</p><p class="tools">Difference-in-differences, negative control</p></article>
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Retention differences on day one and day seven with confidence intervals. Only day seven is clear of zero."><path class="z" d="M90 36V164"/><path class="a" d="M86 74H256"/><circle class="fa" cx="171" cy="74" r="7"/><path class="a" d="M136 128H270"/><circle class="fa" cx="203" cy="128" r="7"/><text x="84" y="26" text-anchor="middle">No difference</text><text x="36" y="79">Day 1</text><text x="36" y="133">Day 7</text></svg></div><h3><a href="/gameab">Moving a game’s first gate from level 30 to 40</a></h3><p>An A/B test on 90,189 players. The later gate lowered seven-day retention by 0.8 percentage points.</p><p class="tools">Python, bootstrapping, SciPy</p></article>
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Conversion of 1.32% with ads and 1.07% with public service announcements"><path class="ba" d="M84 46H252a4 4 0 0 1 4 4V80a4 4 0 0 1-4 4H84z"/><path class="bc" d="M84 112H219a4 4 0 0 1 4 4V146a4 4 0 0 1-4 4H84z"/><text x="32" y="70">Ads</text><text x="32" y="136">PSAs</text><text class="n" x="264" y="71">1.32%</text><text class="n" x="231" y="137">1.07%</text></svg></div><h3><a href="/introab">Do ads convert better than public service announcements?</a></h3><p>Ads raised the odds of converting by about 24%. Timing mattered too, but only weakly.</p><p class="tools">Python, SciPy, Statsmodels</p></article>
   </div>
 </section>
-
-<section class="wrap section" id="ai">
-  <h2>AI and machine learning</h2>
-  <div class="split" id="text-to-sql">
-    <div>
-      <h3><a href="/text-to-sql">Asking a warehouse questions in plain English</a></h3>
-      <p>Language models write fluent SQL that can still be wrong about what “retention” means. This pipeline looks up the metric’s definition first, plans against the real schema and profiles the live data before it commits to a query.</p>
-      <p>Checking is ordered by cost. Contract and rule checks are free, so the LLM review only runs on results that pass them. Separate retry limits cap the spend on each question.</p>
-      <p class="tools">Independent project, Oct 2025 to present. LLM agents, retrieval-augmented generation, SQL</p>
-      <p><a href="/text-to-sql">Break it with a bad query</a></p>
-    </div>
-    <ol class="pipe">
-  <li><b>Look up the metric</b><span>Vector search finds how the business defines retention, churn or revenue.</span></li>
-  <li><b>Plan the query</b><span>The question becomes a structured brief. Anything the data can’t answer stops here.</span></li>
-  <li><b>Profile the live data</b><span>Real column values go into the prompt, so the model doesn’t have to guess them.</span></li>
-  <li><b>Write the SQL and run it</b><span>A database error goes to a stronger model to fix, up to three times.</span></li>
-  <li class="check"><b>Check the result, cheapest check first</b><span>Metric contracts, then simple rules, then an LLM review. A failure goes back for a fix, up to twice.</span></li>
-  <li><b>Answer</b><span>A short summary, with an Excel export for trends.</span></li>
-</ol>
-  </div>
-  <div class="items">
-    <article class="item"><div class="shot"><img src="/images/work/retrenchgowhere.webp" width="1800" height="1060" alt="RetrenchGoWhere start page" loading="lazy"></div><div><h3><a href="/hackathon">Matching retrenched workers to jobs</a></h3><p>RetrenchGoWhere reads a resume and suggests relevant openings and courses. Second runner-up among 24 teams at the Google-NTU Tech4Tomorrow Hackathon.</p><p class="tools">BERT, Gemini on Vertex AI, Google Cloud, BeautifulSoup</p></div></article>
+<section class="area" id="ai" aria-labelledby="h-ai">
+  <div class="area-head"><h2 id="h-ai">AI and machine learning</h2></div>
+  <div class="cards">
+    <article class="card" id="text-to-sql"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="A query stopped at the contract check, before the rules and the LLM review"><path class="a" d="M48 84H122"/><path class="z s" d="M122 84H272"/><circle class="fa" cx="48" cy="84" r="10"/><circle class="halo" cx="122" cy="84" r="19"/><circle class="fe" cx="122" cy="84" r="10"/><circle class="o" cx="197" cy="84" r="9"/><circle class="o" cx="272" cy="84" r="9"/><text x="48" y="122" text-anchor="middle">Run</text><text x="122" y="122" text-anchor="middle">Contract</text><text x="197" y="122" text-anchor="middle">Rules</text><text x="272" y="122" text-anchor="middle">LLM</text></svg></div><h3><a href="/text-to-sql">Asking a warehouse questions in plain English</a></h3><p>A pipeline that writes SQL, checks the result against what each metric must look like, and explains the answer.</p><p class="tools">LLM agents, ChromaDB, PostgreSQL</p></article>
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Illustration of one resume matched to the best of three jobs"><path class="c" d="M116 100C160 100 160 52 204 52M116 100C160 100 160 148 204 148"/><path class="a" d="M116 100H204"/><rect class="o" x="52" y="56" width="64" height="88" rx="5"/><path class="c" d="M64 76H92M64 92H104M64 108H104M64 124H84"/><rect class="o" x="204" y="36" width="72" height="32" rx="5"/><rect class="fa" x="204" y="84" width="72" height="32" rx="5"/><rect class="o" x="204" y="132" width="72" height="32" rx="5"/></svg></div><h3><a href="/hackathon">Matching retrenched workers to jobs</a></h3><p>RetrenchGoWhere reads a resume and suggests openings and courses. Second runner-up among 24 hackathon teams.</p><p class="tools">BERT, Gemini on Vertex AI, Google Cloud</p></article>
   </div>
 </section>
-
-<section class="wrap section" id="dashboards">
-  <h2>Dashboards</h2>
-  <div class="dash">
-    <article><button class="zoom" type="button" aria-label="Enlarge: Coffee sales dashboard with sales over time, sales by country and top customers"><img src="/images/work/coffee.webp" width="1470" height="764" alt="Coffee sales dashboard with sales over time, sales by country and top customers" loading="lazy"></button><h3>Coffee sales</h3><p>Cleaned and joined the order data in Excel, then built pivot charts with slicers and a timeline so anyone can filter by date, roast or size.</p><p class="tools">Excel</p></article>
-    <article><button class="zoom" type="button" aria-label="Enlarge: Netflix dashboard with a world map, ratings, top genres and titles over time"><img src="/images/work/netflix.webp" width="1088" height="605" alt="Netflix dashboard with a world map, ratings, top genres and titles over time" loading="lazy"></button><h3>Netflix catalogue</h3><p>Maps the catalogue by country, rating and genre, and shows how it grew over time.</p><p class="tools">Tableau</p></article>
-    <article><button class="zoom" type="button" aria-label="Enlarge: Spotify dashboard with average streams per year and streams by track"><img src="/images/work/spotify.webp" width="1088" height="605" alt="Spotify dashboard with average streams per year and streams by track" loading="lazy"></button><h3>Spotify streams</h3><p>Adds new measures such as average streams per year, with filters for artist, track and date.</p><p class="tools">Power BI</p></article>
-    <article><button class="zoom" type="button" aria-label="Enlarge: Employee attendance dashboard with entries per day, per week and by time slot"><img src="/images/work/attendance.webp" width="963" height="537" alt="Employee attendance dashboard with entries per day, per week and by time slot" loading="lazy"></button><h3>Employee attendance</h3><p>Cleaned entry records in Python and engineered features in SQL, such as how many days a week each person came in and at what time.</p><p class="tools">SQL, Python, Power BI</p></article>
+<section class="area" id="statistics" aria-labelledby="h-statistics">
+  <div class="area-head"><h2 id="h-statistics">Metrics and statistics</h2></div>
+  <div class="cards">
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="24 of 25 squares filled, for the 96% of flagged patients who were unfit throughout"><rect class="be" x="28" y="36" width="21" height="21" rx="3"/><rect class="be" x="54" y="36" width="21" height="21" rx="3"/><rect class="be" x="80" y="36" width="21" height="21" rx="3"/><rect class="be" x="106" y="36" width="21" height="21" rx="3"/><rect class="be" x="132" y="36" width="21" height="21" rx="3"/><rect class="be" x="28" y="62" width="21" height="21" rx="3"/><rect class="be" x="54" y="62" width="21" height="21" rx="3"/><rect class="be" x="80" y="62" width="21" height="21" rx="3"/><rect class="be" x="106" y="62" width="21" height="21" rx="3"/><rect class="be" x="132" y="62" width="21" height="21" rx="3"/><rect class="be" x="28" y="88" width="21" height="21" rx="3"/><rect class="be" x="54" y="88" width="21" height="21" rx="3"/><rect class="be" x="80" y="88" width="21" height="21" rx="3"/><rect class="be" x="106" y="88" width="21" height="21" rx="3"/><rect class="be" x="132" y="88" width="21" height="21" rx="3"/><rect class="be" x="28" y="114" width="21" height="21" rx="3"/><rect class="be" x="54" y="114" width="21" height="21" rx="3"/><rect class="be" x="80" y="114" width="21" height="21" rx="3"/><rect class="be" x="106" y="114" width="21" height="21" rx="3"/><rect class="be" x="132" y="114" width="21" height="21" rx="3"/><rect class="be" x="28" y="140" width="21" height="21" rx="3"/><rect class="be" x="54" y="140" width="21" height="21" rx="3"/><rect class="be" x="80" y="140" width="21" height="21" rx="3"/><rect class="be" x="106" y="140" width="21" height="21" rx="3"/><rect class="bl" x="132" y="140" width="21" height="21" rx="3"/><text class="big" x="182" y="104">96%</text><text x="184" y="130">unfit throughout</text></svg></div><h3>A long-stay flag nobody could act on</h3><p>About 96% of SingHealth patients flagged for staying over 21 days were unfit throughout. My unfit score compared that flag with the Ministry of Health definition, and the C-suite presentation supported retiring it.</p><p class="tools">Segmentation, metric design</p></article>
+    <article class="card"><div class="pic"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Bars of correlation with assault rates, four positive and three negative"><path class="z s" d="M160 24V176"/><rect class="ba" x="160" y="28" width="117" height="14" rx="2"/><rect class="ba" x="160" y="49" width="114" height="14" rx="2"/><rect class="ba" x="160" y="70" width="75" height="14" rx="2"/><rect class="ba" x="160" y="91" width="51" height="14" rx="2"/><rect class="bc" x="88" y="112" width="72" height="14" rx="2"/><rect class="bc" x="83" y="133" width="77" height="14" rx="2"/><rect class="bc" x="59" y="154" width="101" height="14" rx="2"/></svg></div><h3><a href="/Crimerate">What moves with assault rates across US states?</a></h3><p>A correlation study of state demographics, climate and crime, with its limits spelled out.</p><p class="tools">Python, Pandas, SciPy</p></article>
   </div>
-  <p style="margin-top:2.5rem">More on <a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">my Tableau Public profile</a>.</p>
 </section>
+<section class="area" id="dashboards" aria-labelledby="h-dashboards">
+  <div class="area-head"><h2 id="h-dashboards">Dashboards</h2><p>More on <a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">my Tableau Public profile</a>.</p></div>
+  <div class="cards">
+    <article class="card"><div class="pic"><button class="zoom" type="button" aria-label="Enlarge: Coffee sales dashboard with sales over time, sales by country and top customers"><img src="/images/work/coffee.webp" width="1470" height="764" alt="Coffee sales dashboard with sales over time, sales by country and top customers" loading="lazy"></button></div><h3>Coffee sales</h3><p>Pivot charts with slicers and a timeline, so anyone can filter by date, roast or size.</p><p class="tools">Excel</p></article>
+    <article class="card"><div class="pic"><button class="zoom" type="button" aria-label="Enlarge: Netflix dashboard with a world map, ratings, top genres and titles over time"><img src="/images/work/netflix.webp" width="1088" height="605" alt="Netflix dashboard with a world map, ratings, top genres and titles over time" loading="lazy"></button></div><h3>Netflix catalogue</h3><p>The catalogue by country, rating and genre, and how it grew over time.</p><p class="tools">Tableau</p></article>
+    <article class="card"><div class="pic"><button class="zoom" type="button" aria-label="Enlarge: Spotify dashboard with average streams per year and streams by track"><img src="/images/work/spotify.webp" width="1088" height="605" alt="Spotify dashboard with average streams per year and streams by track" loading="lazy"></button></div><h3>Spotify streams</h3><p>New measures such as average streams per year, with filters for artist, track and date.</p><p class="tools">Power BI</p></article>
+    <article class="card"><div class="pic"><button class="zoom" type="button" aria-label="Enlarge: Employee attendance dashboard with entries per day, per week and by time slot"><img src="/images/work/attendance.webp" width="963" height="537" alt="Employee attendance dashboard with entries per day, per week and by time slot" loading="lazy"></button></div><h3>Employee attendance</h3><p>Entry records cleaned in Python and shaped in SQL to show when and how often people came in.</p><p class="tools">SQL, Python, Power BI</p></article>
+  </div>
+</section>
+</div>
   </main>
   <footer class="site-foot">
     <div class="wrap">
