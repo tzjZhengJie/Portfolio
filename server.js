@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 const pages = {
   '/': 'index.html',
   '/causal-inference': 'causal-inference.html',
+  '/text-to-sql': 'text-to-sql.html',
   '/project': 'project.html',
   '/statistics': 'statistics.html',
   '/aiml': 'aiml.html',

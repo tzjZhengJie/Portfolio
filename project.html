@@ -58,18 +58,19 @@
   <h2>AI and machine learning</h2>
   <div class="split" id="text-to-sql">
     <div>
-      <h3>Asking a warehouse questions in plain English</h3>
+      <h3><a href="/text-to-sql">Asking a warehouse questions in plain English</a></h3>
       <p>Language models write fluent SQL that can still be wrong about what “retention” means. This pipeline looks up the metric’s definition first, plans against the real schema and profiles the live data before it commits to a query.</p>
-      <p>Checking is ordered by cost. Cheap contract and rule checks catch what they can, so the LLM check only runs on what is left. Separate retry budgets cap the spend on each question.</p>
+      <p>Checking is ordered by cost. Contract and rule checks are free, so the LLM review only runs on results that pass them. Separate retry limits cap the spend on each question.</p>
       <p class="tools">Independent project, Oct 2025 to present. LLM agents, retrieval-augmented generation, SQL</p>
+      <p><a href="/text-to-sql">Break it with a bad query</a></p>
     </div>
     <ol class="pipe">
-  <li><b>Question in plain English</b></li>
-  <li><b>Retrieve the metric definition</b><span>Retrieval finds how retention, churn or revenue is defined before any SQL is written.</span></li>
-  <li><b>Plan against the schema</b><span>The planner sees the real tables and columns.</span></li>
-  <li><b>Profile the live data</b></li>
-  <li><b>Write the SQL and run it</b><span>Errors feed back into a self-correcting loop.</span></li>
-  <li class="check"><b>Validate, cheapest check first</b><span>Metric contracts, then rule-based checks, then an LLM semantic check. Each has its own retry budget.</span></li>
+  <li><b>Look up the metric</b><span>Vector search finds how the business defines retention, churn or revenue.</span></li>
+  <li><b>Plan the query</b><span>The question becomes a structured brief. Anything the data can’t answer stops here.</span></li>
+  <li><b>Profile the live data</b><span>Real column values go into the prompt, so the model doesn’t have to guess them.</span></li>
+  <li><b>Write the SQL and run it</b><span>A database error goes to a stronger model to fix, up to three times.</span></li>
+  <li class="check"><b>Check the result, cheapest check first</b><span>Metric contracts, then simple rules, then an LLM review. A failure goes back for a fix, up to twice.</span></li>
+  <li><b>Answer</b><span>A short summary, with an Excel export for trends.</span></li>
 </ol>
   </div>
   <div class="items">

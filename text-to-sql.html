@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text-to-SQL agent | Chris Tan Zheng Jie</title>
+  <meta name="description" content="A multi-agent pipeline that turns plain-English questions into checked SQL, with metric contracts and capped LLM spend.">
+  <link rel="canonical" href="https://chriszj.com/text-to-sql">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Text-to-SQL agent | Chris Tan Zheng Jie">
+  <meta property="og:description" content="A multi-agent pipeline that turns plain-English questions into checked SQL, with metric contracts and capped LLM spend.">
+  <meta property="og:url" content="https://chriszj.com/text-to-sql">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) document.documentElement.classList.add("motion");</script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/runs.js" defer></script>
+  <script src="/assets/js/motion.js" defer onerror="document.documentElement.classList.remove('motion')"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<article class="wrap">
+  <header class="page-head"><h1>Asking a warehouse questions in plain English</h1><p class="lede">Ask about churn, revenue or retention, and this pipeline writes the SQL, checks the result and explains it. I built it to learn how to make an LLM’s numbers trustworthy.</p></header>
+  <div class="case">
+  <dl class="facts">
+    <div><dt>Data</dt><dd>About 156,000 rows of synthetic e-commerce data in four tables</dd></div>
+    <div><dt>Models</dt><dd>GPT-4o mini, with GPT-4.1 for corrections only</dd></div>
+    <div><dt>Tools</dt><dd>Python, PostgreSQL, ChromaDB, SQLAlchemy, Pandas</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/tzjZhengJie/agentic-system-analyst">GitHub repository</a></dd></div>
+  </dl>
+  <div class="prose">
+<p class="note"><strong>The hard part isn’t SQL that fails. It’s SQL that runs and gives the wrong number.</strong> So the pipeline knows what each metric must look like, and it checks every result before it writes an answer.</p>
+<h2>From question to answer</h2>
+<ol class="pipe">
+  <li><b>Look up the metric</b><span>Vector search finds how the business defines retention, churn or revenue.</span></li>
+  <li><b>Plan the query</b><span>The question becomes a structured brief. Anything the data can’t answer stops here.</span></li>
+  <li><b>Profile the live data</b><span>Real column values go into the prompt, so the model doesn’t have to guess them.</span></li>
+  <li><b>Write the SQL and run it</b><span>A database error goes to a stronger model to fix, up to three times.</span></li>
+  <li class="check"><b>Check the result, cheapest check first</b><span>Metric contracts, then simple rules, then an LLM review. A failure goes back for a fix, up to twice.</span></li>
+  <li><b>Answer</b><span>A short summary, with an Excel export for trends.</span></li>
+</ol>
+<h2>Break it with a bad query</h2>
+<p>Pick a query for “What is our monthly churn rate?” and see which check stops it.</p>
+<div class="runs" data-runs>
+  <section class="run" id="run-0" aria-label="Correct query">
+    <h3>Correct query</h3>
+    <ol class="gates">
+      <li class="ok"><b>Run the SQL</b><span>Passed</span></li>
+      <li class="ok"><b>Metric contract</b><span>Passed</span></li>
+      <li class="ok"><b>Simple rules</b><span>Passed</span></li>
+      <li class="todo"><b>LLM review</b><span>Up next</span></li>
+    </ol>
+    <div class="io"><pre><code>COUNT(DISTINCT CASE WHEN curr.user_id IS NULL
+      THEN prev.user_id END) AS churned_users,
+ROUND(churned_users::NUMERIC
+      / NULLIF(base_users, 0) * 100, 2) AS churn_rate</code></pre><pre class="log"><code>[Critic] ✅ SQL executed. Shape: (23, 4)
+[Validator] Active contracts: [&#x27;churn_rate&#x27;]
+[Validator] ✅ Deterministic checks passed.</code></pre></div>
+    <p>It runs and passes both free checks. Only now is it worth paying for the LLM review.</p>
+  </section>
+  <section class="run" id="run-1" aria-label="Wrong date type">
+    <h3>Wrong date type</h3>
+    <ol class="gates">
+      <li class="bad"><b>Run the SQL</b><span>Stopped here</span></li>
+      <li class="off"><b>Metric contract</b><span>Not reached</span></li>
+      <li class="off"><b>Simple rules</b><span>Not reached</span></li>
+      <li class="off"><b>LLM review</b><span>Not reached</span></li>
+    </ol>
+    <div class="io"><pre><code>DATE_TRUNC(&#x27;month&#x27;, activity_date) AS active_month
+-- activity_date was loaded as text</code></pre><pre class="log"><code>[Critic] ❌ Error executing query: function date_trunc(unknown, text) does not exist
+HINT: No function matches the given name and argument types.
+You might need to add explicit type casts.</code></pre></div>
+    <p>Postgres catches this one for free. The full error goes to the correcting model.</p>
+  </section>
+  <section class="run" id="run-2" aria-label="Double-counted users">
+    <h3>Double-counted users</h3>
+    <ol class="gates">
+      <li class="ok"><b>Run the SQL</b><span>Passed</span></li>
+      <li class="bad"><b>Metric contract</b><span>Stopped here</span></li>
+      <li class="off"><b>Simple rules</b><span>Not reached</span></li>
+      <li class="off"><b>LLM review</b><span>Not reached</span></li>
+    </ol>
+    <div class="io"><pre><code>COUNT(DISTINCT prev.user_id) AS base_users,
+COUNT(CASE WHEN curr.user_id IS NULL
+      THEN 1 END) AS churned_users
+-- counts events, not people</code></pre><pre class="log"><code>[Critic] ✅ SQL executed. Shape: (25, 3)
+[Validator] Active contracts: [&#x27;churn_rate&#x27;]
+[Validator] ❌ Contract check failed: &#x27;churned_users&#x27; &lt;= &#x27;base_users&#x27; fails in 1 rows.</code></pre></div>
+    <p>The SQL is valid and most rows look believable. The contract knows that you can’t lose more users than you had.</p>
+  </section>
+  <section class="run" id="run-3" aria-label="Integer division">
+    <h3>Integer division</h3>
+    <ol class="gates">
+      <li class="ok"><b>Run the SQL</b><span>Passed</span></li>
+      <li class="ok"><b>Metric contract</b><span>Passed</span></li>
+      <li class="bad"><b>Simple rules</b><span>Stopped here</span></li>
+      <li class="off"><b>LLM review</b><span>Not reached</span></li>
+    </ol>
+    <div class="io"><pre><code>churned_users / NULLIF(base_users, 0) * 100
+      AS churn_rate_percentage
+-- 714 / 1687 is 0 in integer arithmetic</code></pre><pre class="log"><code>[Critic] ✅ SQL executed. Shape: (23, 4)
+[Validator] ❌ Rule check failed: Column &#x27;churn_rate_percentage&#x27; (a rate column)
+is all zeros but COUNT columns have non-zero values.
+This is integer division truncation.</code></pre></div>
+    <p>A churn rate of zero would look like good news. The rule spots the zeros and suggests the fix.</p>
+  </section>
+</div>
+<p class="small muted">These queries were written by hand to test the checks, and the messages are the pipeline’s own output, shortened. Here the LLM review was not run.</p>
+<h2>Metrics as contracts</h2>
+<p>Each metric has a contract that says what its SQL must contain and what must be true of its result. Adding a metric means adding one entry, and no other code changes.</p>
+<figure>
+  <button class="zoom" style="max-width:1760px" type="button" aria-label="Enlarge: Python code for the churn rate metric contract"><img src="/images/work/t2s-contract.webp" width="1760" height="856" alt="Python code for the churn rate metric contract" loading="lazy"></button>
+  <figcaption>The churn contract. Churned users can never exceed the users you started with.</figcaption>
+</figure>
+<h2>No guessing at values</h2>
+<p>A model that guesses will filter on “SG” when the table says “Singapore”. Before any SQL is written, the profiler reads the real values from columns that have only a few.</p>
+<figure>
+  <button class="zoom" style="max-width:1760px" type="button" aria-label="Enlarge: Profiler output listing real countries, devices, channels and action types"><img src="/images/work/t2s-profiler.webp" width="1760" height="542" alt="Profiler output listing real countries, devices, channels and action types" loading="lazy"></button>
+  <figcaption>Profiler output from the project database.</figcaption>
+</figure>
+<h2>A cap on every question</h2>
+<p>Database errors and failed checks have separate retry limits. A question that works first time takes 4 chat calls, and the worst case is 11.</p>
+<figure>
+  <p class="fig-title">Chat model calls for one question</p>
+  <ul class="bars">
+    <li><span>First try works</span><span class="track"><i style="--v:.364"></i><b>4</b></span></li>
+    <li><span>Every retry used</span><span class="track"><i class="alt" style="--v:1"></i><b>11</b></span></li>
+  </ul>
+  <figcaption>Counted from the retry limits in the code: three for SQL errors and two for failed checks. Looking up the metric adds one small embedding call.</figcaption>
+</figure>
+<h2>An answer you can audit</h2>
+<p>Trend questions are exported to Excel. The second sheet keeps the question and the exact SQL, so anyone can trace a number back to the query behind it.</p>
+<figure>
+  <button class="zoom" style="max-width:1170px" type="button" aria-label="Enlarge: Excel sheet with monthly base users, churned users and churn rate"><img src="/images/work/t2s-export.webp" width="1170" height="1024" alt="Excel sheet with monthly base users, churned users and churn rate" loading="lazy"></button>
+  <figcaption>Monthly churn from the correct query above, up to April 2026. Column widths adjusted.</figcaption>
+</figure>
+<figure>
+  <button class="zoom" style="max-width:1664px" type="button" aria-label="Enlarge: Excel audit sheet with the question and the SQL that answered it"><img src="/images/work/t2s-audit.webp" width="1664" height="1267" alt="Excel audit sheet with the question and the SQL that answered it" loading="lazy"></button>
+  <figcaption>The audit sheet in the same file.</figcaption>
+</figure>
+<h2>What I would do next</h2>
+<p>I plan to move the pipeline to LangGraph, cache the schema in Redis, and remember earlier questions so people can ask follow-ups.</p>
+  </div>
+  </div>
+  <nav class="next" aria-label="More work"><a href="/project">All work</a><a href="/hackathon">Next: matching retrenched workers to jobs</a></nav>
+</article>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
