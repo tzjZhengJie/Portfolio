@@ -17,7 +17,7 @@
     ntfgh: { name: "Ng Teng Fong", full: "Ng Teng Fong General Hospital", cluster: "NUHS", x: 322, y: 436, label: "b" },
   };
   const TOUR = ["woodlands", "sgh", "changi", "ntfgh", "sengkang", "ttsh", "ktph", "nuh"];
-  const SINGHEALTH = ["sengkang", "sgh", "changi"];
+  const STUDIED = "sgh";
   const moving = document.documentElement.classList.contains("motion");
 
   const view = root.querySelector(".map-view");
@@ -62,7 +62,7 @@
   for (const [id, h] of Object.entries(HOSPITALS)) {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = `hospital at-${h.label}${h.cluster === "SingHealth" ? " ours" : ""}`;
+    b.className = `hospital at-${h.label}${id === STUDIED ? " ours" : ""}`;
     b.style.left = `${(h.x / W) * 100}%`;
     b.style.top = `${(h.y / H) * 100}%`;
     b.setAttribute("aria-label", `${h.name} ${h.cluster}: show the area around ${h.full}`);
@@ -73,13 +73,13 @@
   }
 
   /* ---------- Simulated patients ---------- */
-  // The share of northern patients using SingHealth falls from 45% to 31.5%, a 30% drop.
+  // The share of northern patients using the studied hospital falls from 30% to 21%, a 30% drop.
   const choose = (a) => {
     const r = Math.random();
     if (step === 0) return r < 0.92 ? a.near : a.before;
     if (!a.north) return r < 0.85 ? (a.near === "woodlands" ? a.before : a.near) : a.before === "woodlands" ? "ktph" : a.before;
-    if (r < (step === 1 ? 0.45 : 0.315)) return weighted(SINGHEALTH, (h) => ({ sengkang: 4, sgh: 4, changi: 2 })[h]);
-    if (step === 1) return r < 0.85 ? "ktph" : "ttsh";
+    if (r < (step === 1 ? 0.3 : 0.21)) return STUDIED;
+    if (step === 1) return r < 0.8 ? "ktph" : r < 0.92 ? "ttsh" : "sengkang";
     return r < 0.87 ? "woodlands" : "ktph";
   };
   const send = (d, from, to, k = 0) => {
@@ -121,7 +121,7 @@
     for (const d of dots) {
       if (!d.from) continue;
       const blue = step === 0 ? d.to === active : d.north;
-      const counted = step < 3 || SINGHEALTH.includes(d.to);
+      const counted = step < 3 || d.to === STUDIED;
       const [x, y] = spot(d, d.k), [tx, ty] = spot(d, Math.max(0, d.k - 0.07));
       const fade = Math.min(1, d.k * 8, (1 - d.k) * 10);
       ctx.fillStyle = ctx.strokeStyle = blue ? colors.accent : colors.control;
@@ -149,7 +149,7 @@
     ctx.globalAlpha = 1;
   }
 
-  /* ---------- Chart: visits to SingHealth hospitals, built up by the steps ---------- */
+  /* ---------- Chart: visits to the studied hospital, built up by the steps ---------- */
   const plot = root.querySelector(".map-plot");
   const wave = (seed, t) => 3 * Math.sin(t / 3.1 + seed) + 2 * Math.sin(t * 1.9 + seed * 7) + 1.4 * Math.sin(t * 4.3 + seed * 3);
   const other = Array.from({ length: WEEKS }, (_, t) => 100 + t * 0.12 + wave(1, t) * 0.5);
@@ -160,7 +160,7 @@
   const trace = (a, from = 0, to = WEEKS) => a.slice(from, to).map((v, i) => `${i ? "L" : "M"}${px(i + from).toFixed(1)} ${py(v).toFixed(1)}`).join("");
   const back = seen.map((v, t) => `L${px(t).toFixed(1)} ${py(v).toFixed(1)}`).slice(EVENT).reverse().join("");
   const mid = (py(expected[WEEKS - 1]) + py(seen[WEEKS - 1])) / 2;
-  plot.innerHTML = `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Simulated weekly visits to SingHealth emergency departments. Visits from the north and from everywhere else move together until a hospital opens in the north. Visits from the north then fall 30% below the expected path, while visits from everywhere else carry on.">
+  plot.innerHTML = `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Simulated weekly emergency visits to Singapore General Hospital. Visits from the north and from everywhere else move together until a hospital opens in the north. Visits from the north then fall 30% below the expected path, while visits from everywhere else carry on.">
     <line class="grid" x1="4" x2="294" y1="${PH - 24}" y2="${PH - 24}"/>
     <text x="4" y="${PH - 6}">Week 1</text><text x="294" y="${PH - 6}" text-anchor="end">Week 52</text>
     <g class="late"><line class="event" x1="${px(EVENT - 0.5)}" x2="${px(EVENT - 0.5)}" y1="16" y2="${PH - 24}"/><text x="${px(EVENT - 0.5)}" y="10" text-anchor="middle">Woodlands opens</text></g>
