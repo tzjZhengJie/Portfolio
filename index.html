@@ -14,12 +14,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=cb6bfd13">
+  <link rel="stylesheet" href="/assets/css/site.css?v=450bd798">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) document.documentElement.classList.add("motion");</script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
+      document.documentElement.classList.add("motion");
+      // The pinned home story needs room for the whole introduction.
+      if (innerHeight >= (innerWidth <= 768 ? 650 : 540)) document.documentElement.classList.add("pinned");
+    }</script>
   <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
   <script src="/assets/js/did.js?v=1aff28e3" defer></script>
-  <script src="/assets/js/motion.js?v=e12b366d" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="/assets/js/motion.js?v=7c1bec61" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,11 +47,13 @@
   <canvas aria-hidden="true"></canvas>
   <div class="wrap">
   <div class="hero-copy">
-    <h1>I work out what changed, and what caused it.</h1>
     <div>
-      <p class="lede">I’m Chris, a data analyst in Singapore. I work on strategy analytics at SingHealth, and before that on Binance’s Super App.</p>
+      <h1>I find what few people expect in the data.</h1>
+      <p class="lede">I’m Chris, a data analyst in Singapore. I have a deep interest in data and in using it to drive business performance. The findings I like most are the ones nobody saw coming that go on to deliver results.</p>
+      <p class="now">Now in strategy analytics at SingHealth, previously on Binance’s Super App.</p>
       <div class="actions"><a class="btn solid" href="/project">See my work</a><a class="btn" href="/assets/Resume/Resume.pdf">Resume (PDF)</a></div>
     </div>
+    <div class="portrait"><img src="/images/profile.webp" width="960" height="1200" alt="Chris Tan Zheng Jie, smiling, in glasses and a black shirt" fetchpriority="high"></div>
   </div>
   <div class="did" data-did>
     <div class="did-top"><ul class="legend">

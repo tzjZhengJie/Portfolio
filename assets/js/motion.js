@@ -45,7 +45,7 @@
   const groups = [
     [".section h2, .area h2, .prose h2, .site-foot h2, .hero h1, .page-head h1", "words"],
     [".ledger tbody tr, .item, .job, .cols > div, .feature > :first-child, .facts > div, .study tbody tr, .areas li, .area-head, .card h3, .card p", "rise"],
-    [".shot, .pic, .prose figure .zoom", "wipe"],
+    [".portrait, .shot, .pic, .prose figure .zoom", "wipe"],
     [".bars, .ci", "grow"],
     [".pipe", "flow"],
   ];
@@ -90,7 +90,7 @@
 
   /* ---------- Images lean toward the pointer ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches)
-    document.querySelectorAll(".pic, .shot").forEach((el) => {
+    document.querySelectorAll(".portrait, .pic, .shot").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -101,13 +101,14 @@
 
   /* ---------- Home page story: scattered records become the chart ---------- */
   const story = document.querySelector("[data-story]");
-  if (!story || !window.DID) return;
+  if (!story || !window.DID || !root.classList.contains("pinned")) return;
   const { simulate, DEFAULTS, EVENT, WEEKS } = window.DID;
   const data = simulate(DEFAULTS, 11);
   const stage = story.querySelector(".stage");
   const canvas = story.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const copy = story.querySelector(".hero-copy");
+  const portrait = story.querySelector(".portrait");
   const scenes = [...story.querySelectorAll(".scenes li")];
   const pause = story.querySelector(".pause");
 
@@ -135,7 +136,7 @@
     };
   });
 
-  let W = 0, H = 0, headHeight = 0, textEdge = 0, narrow = false, colors = {}, plot = {};
+  let W = 0, H = 0, hubX = 0, hubY = 0, textTop = 0, headHeight = 0, textEdge = 0, narrow = false, colors = {}, plot = {};
   const probe = document.createElement("i");
   probe.hidden = true;
   stage.append(probe);
@@ -147,7 +148,7 @@
   };
   const resize = () => {
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    W = stage.clientWidth; H = stage.clientHeight; narrow = W < 760;
+    W = stage.clientWidth; H = stage.clientHeight; narrow = W <= 768;
     canvas.width = W * ratio; canvas.height = H * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const box = copy.parentElement, style = getComputedStyle(box);
@@ -155,6 +156,10 @@
     const right = box.getBoundingClientRect().right - parseFloat(style.paddingRight);
     headHeight = parseFloat(getComputedStyle(stage).top);
     textEdge = narrow ? 0 : left + copy.querySelector("h1").offsetWidth;
+    // The swarm circles the photo. On phones the text sits below it, so the swarm fades out there.
+    hubX = narrow ? W * 0.55 : left + portrait.offsetLeft - parseFloat(style.paddingLeft) + portrait.offsetWidth / 2;
+    hubY = portrait.offsetTop + portrait.offsetHeight / 2;
+    textTop = portrait.offsetTop + portrait.offsetHeight;
     plot = { left: left + 4, right: right - (narrow ? 52 : 110), top: H * (narrow ? 0.36 : 0.33), bottom: H - 62 };
   };
   const X = (t) => plot.left + (t / (WEEKS - 1)) * (plot.right - plot.left);
@@ -229,8 +234,8 @@
 
     // Records
     const turn = clock * 0.07;
-    const cx = W * (narrow ? 0.5 : 0.7), cy = H * (narrow ? 0.76 : 0.6);
-    const rx = W * (narrow ? 0.62 : 0.4), ry = H * (narrow ? 0.26 : 0.44);
+    const cx = hubX, cy = hubY;
+    const rx = W * (narrow ? 0.62 : 0.4), ry = narrow ? portrait.offsetHeight * 0.62 : H * 0.44;
     const size = narrow ? 1.7 : 2;
     for (const d of dots) {
       const o = order(d.lag);
@@ -262,8 +267,8 @@
       const free = d.hue === 0 ? colors.effect : d.hue < 5 ? colors.accent : colors.control;
       const own = d.kind === CONTROL ? colors.control : colors.accent;
       ctx.fillStyle = s > 0.5 ? own : free;
-      // Keep the loose swarm faint behind the headline.
-      const clear = 0.16 + 0.84 * clamp((x - textEdge + 60) / 120);
+      // Keep the loose swarm off the words.
+      const clear = narrow ? clamp((textTop + 14 - y) / 20) : 0.16 + 0.84 * clamp((x - textEdge + 60) / 120);
       const fade = (1 - o) * (0.3 + d.depth * 0.7) * clear + o * (d.kind === GHOST ? 0.85 - 0.45 * f : 0.85);
       ctx.globalAlpha = fade * clamp(age * 3 - d.born) * (1 - 0.35 * gap);
       ctx.beginPath();
