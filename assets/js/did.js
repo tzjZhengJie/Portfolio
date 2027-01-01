@@ -49,6 +49,9 @@
     };
   }
 
+  // The home page scroll story draws the same numbers.
+  window.DID = { simulate, DEFAULTS, EVENT, WEEKS };
+
   function mount(root) {
     const plot = root.querySelector(".plot");
     const form = document.getElementById("did-controls");
@@ -103,9 +106,11 @@
       if (!narrow) s += `<text x="${bx + 7}" y="${(a + b) / 2 + 22}">effect</text>`;
       s += `<g class="hover"></g>`;
 
+      const focused = svgHost.contains(document.activeElement);
       svgHost.innerHTML = `<svg viewBox="0 0 ${width} ${height}" height="${height}" role="img" tabindex="0" class="${first ? "draw" : ""}" aria-label="Simulated weekly counts for a treated group and a comparison group over 52 weeks. After week 30 the treated group moves away from its expected path. Estimated effect: ${signed(data.did)}. Use the left and right arrow keys to read each week.">${s}</svg>`;
       geometry = { x, y, m, width, height };
       const svg = svgHost.firstChild;
+      if (focused) svg.focus({ preventScroll: true });
       svg.addEventListener("pointermove", (e) => {
         const px = e.clientX - svg.getBoundingClientRect().left;
         show(Math.round(((px - m.left) / (width - m.left - m.right)) * (WEEKS - 1)));
@@ -160,19 +165,47 @@
         .join("");
     }
 
-    function update() {
+    let frame = 0;
+    function update(animate = false) {
       hide();
+      cancelAnimationFrame(frame);
       const p = params();
-      data = simulate(p, seed);
-      draw();
+      const from = data;
+      const to = simulate(p, seed);
+      data = to;
       if (form) readout(p);
+      if (!animate || !from || !document.documentElement.classList.contains("motion")) return draw();
+      const start = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - start) / 600);
+        const e = 1 - (1 - k) ** 3;
+        const mix = (a, b) => a + (b - a) * e;
+        data = k === 1 ? to : {
+          ...to,
+          did: mix(from.did, to.did),
+          ...Object.fromEntries(["control", "treated", "counterfactual"].map((n) => [n, to[n].map((v, i) => mix(from[n][i], v))])),
+        };
+        draw();
+        if (k < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
     }
 
     if (form) {
       form.addEventListener("input", () => { first = false; update(); });
       form.addEventListener("submit", (e) => e.preventDefault());
-      form.addEventListener("reset", () => { seed = 11; setTimeout(update); });
-      document.getElementById("resample").addEventListener("click", () => { first = false; seed += 1; update(); });
+      form.addEventListener("reset", () => { seed = 11; setTimeout(() => update(true)); });
+      document.getElementById("resample").addEventListener("click", () => { first = false; seed += 1; update(true); });
+    }
+    if (form && document.documentElement.classList.contains("motion")) {
+      // Hold the line-drawing animation until the chart is on screen.
+      const seen = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        plot.classList.remove("hold");
+      }, { threshold: 0.4 });
+      plot.classList.add("hold");
+      seen.observe(plot);
     }
     update();
     let last = plot.clientWidth;

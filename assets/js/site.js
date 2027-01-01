@@ -6,10 +6,24 @@
     root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const label = () => toggle.setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} theme`);
   label();
-  toggle.addEventListener("click", () => {
+  const swap = () => {
     root.dataset.theme = isDark() ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
     label();
+  };
+  toggle.addEventListener("click", () => {
+    if (!document.startViewTransition || !root.classList.contains("motion")) return swap();
+    // Grow the new theme in a circle from the button.
+    const b = toggle.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add("theming");
+    const t = document.startViewTransition(swap);
+    t.ready.then(() => root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+    )).catch(() => {});
+    t.finished.finally(() => root.classList.remove("theming"));
   });
 
   const zooms = document.querySelectorAll(".zoom");
