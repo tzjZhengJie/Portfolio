@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=0230f35c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=24293a39">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
@@ -23,7 +23,7 @@
     }</script>
   <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
   <script src="/assets/js/did.js?v=1aff28e3" defer></script>
-  <script src="/assets/js/map.js?v=7d8f6b37" defer></script>
+  <script src="/assets/js/map.js?v=1decd274" defer></script>
   <script src="/assets/js/motion.js?v=bb7c95e2" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
@@ -148,25 +148,24 @@
         </svg>
         <span class="area-name north">Treatment</span><span class="area-name rest">Comparison</span>
       </div>
-      <ul class="map-key"><li><i class="mark ours"></i>SingHealth hospital</li><li><i class="mark"></i>Other public hospital</li><li><button class="map-pause" type="button" hidden>Pause motion</button></li></ul>
+      <ul class="map-key"><li><i class="mark ours"></i>Singapore General Hospital</li><li><i class="mark"></i>Other public hospital</li><li><button class="map-pause" type="button" hidden>Pause motion</button></li></ul>
     </div>
     <div>
       <ol class="map-steps">
         <li><h3>Every hospital has its own pull</h3><p>Most people go to the emergency department closest to home. Pick a hospital to see the area it draws from.</p></li>
-        <li><h3>Before Woodlands opened</h3><p>Patients in the north travelled further. Some of them came to SingHealth hospitals.</p></li>
+        <li><h3>Before Woodlands opened</h3><p>Patients in the north travelled further. Some of them came to Singapore General Hospital.</p></li>
         <li><h3>A hospital opens in the north</h3><p>The closest choice changes for the north and for nobody else. Some patients stop making the longer trip.</p></li>
-        <li><h3>The map becomes an experiment</h3><p>The north is the treatment group and the rest of the island is the comparison group. Only visits to SingHealth hospitals count. The gap that opens up is the effect.</p></li>
+        <li><h3>The map becomes an experiment</h3><p>The north is the treatment group and the rest of the island is the comparison group. Only visits to Singapore General Hospital count. The gap that opens up is the effect.</p></li>
       </ol>
       <figure class="map-chart">
-        <figcaption><b>Visits to SingHealth emergency departments</b><span>From the north</span> <span>From everywhere else</span></figcaption>
+        <figcaption><b>Simulated emergency visits to Singapore General Hospital</b><span>From the north</span> <span>From everywhere else</span></figcaption>
         <div class="map-plot"></div>
       </figure>
     </div>
-    <p class="map-note">This is an illustration. The dots and the chart are simulated, with the drop set to the 30% I estimated. They are not patient records. Each area is a postal sector matched to its nearest general hospital with a 24-hour emergency department, and the study’s own boundaries may differ.</p>
   </div>
   <div class="case">
     <dl class="facts">
-      <div><dt>Where</dt><dd>SingHealth, Strategy Management Analytics</dd></div>
+      <div><dt>Where</dt><dd>Singapore General Hospital, Strategy Management Analytics</dd></div>
       <div><dt>Data</dt><dd>About 450,000 emergency visits over about four years</dd></div>
       <div><dt>Method</dt><dd>Difference-in-differences with a negative control</dd></div>
       <div><dt>Audience</dt><dd>Senior leadership</dd></div>
