@@ -1,189 +1,209 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Chris's Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Tan Zheng Jie, data analyst in Singapore</title>
+  <meta name="description" content="Data analyst at SingHealth, previously Binance. Causal inference, experimentation, SQL pipelines and dashboards.">
+  <link rel="canonical" href="https://chriszj.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chris Tan Zheng Jie, data analyst in Singapore">
+  <meta property="og:description" content="Data analyst at SingHealth, previously Binance. Causal inference, experimentation, SQL pipelines and dashboards.">
+  <meta property="og:url" content="https://chriszj.com/">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/did.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>I work out what changed, and what caused it.</h1>
+    <div>
+      <p class="lede">I’m Chris, a data analyst in Singapore. I work on strategy analytics at SingHealth, and before that on Binance’s Super App.</p>
+      <div class="actions"><a class="btn solid" href="/project">See my work</a><a class="btn" href="/assets/Resume/Resume.pdf">Resume (PDF)</a></div>
+    </div>
+  </div>
+  <div class="did" data-did>
+    <div class="did-top"><ul class="legend">
+  <li><span class="key"></span>Treated group</li>
+  <li><span class="key cf"></span>Expected without the change</li>
+  <li><span class="key control"></span>Comparison group</li>
+  <li><span class="key gap"></span>Estimated effect</li>
+</ul><p class="muted">Simulated data. <a href="/causal-inference">Try changing it</a></p></div>
+    <div class="plot"></div>
+  </div>
+</section>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+<section class="section wrap">
+  <h2>Results I can point to</h2>
+  <table class="ledger stack">
+    <thead><tr><th scope="col">Result</th><th scope="col">What I did</th><th scope="col">Where</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">~30% drop</th><td>Measured how far critical-triage walk-ins from Singapore’s north fell after a competing hospital opened, using difference-in-differences on about 450,000 emergency visits.</td><td>SingHealth</td></tr>
+      <tr><th scope="row">1 metric retired</th><td>Showed that about 96% of patients flagged by the long-stay definition (over 21 days) were unfit throughout their stay, so nobody could act on the flag. The C-suite presentation supported the decision to sunset it.</td><td>SingHealth</td></tr>
+      <tr><th scope="row">+1pp retention</th><td>Built the segmentation behind a three-month campaign. T-1 retention rose one percentage point and daily active users rose 2% over the period. The campaign team still uses the follow requirement it led to.</td><td>Binance</td></tr>
+      <tr><th scope="row">3 hours faster</th><td>Cut the run time of content business pipelines by optimising Spark SQL and Airflow jobs, and reduced their memory use.</td><td>Binance</td></tr>
+      <tr><th scope="row">4M+ users</th><td>Led KPI standardisation for the Super App across chat, communities and payments, aligning definitions in three business units.</td><td>Binance</td></tr>
+    </tbody>
+  </table>
+</section>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="content">
-							<div class="inner">
-								<h1>CHRIS'S <br />DATA ANALYST
-									PORTFOLIO</h1>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="/project">Projects</a></li>
-								<li><a href="#qualification">Resume</a></li>
-								<li><a href="#about">Experience</a></li>
-							</ul>
-						</nav>
-					</header>
+<section class="section wrap">
+  <h2>Selected work</h2>
+  <div class="features">
+    <article class="feature">
+      <div>
+        <h3><a href="/causal-inference">Did a new hospital pull patients away?</a></h3>
+        <p>Emergency attendance moves for many reasons. I used geography to build a comparison group and ambulance routing as a negative control, then looked at the patients whose choices best isolate the effect.</p>
+        <p class="tools">Difference-in-differences, quasi-experiment design</p>
+      </div>
+      <div>
+        <p class="fig-title">Who decides which hospital a patient goes to?</p>
+        <ul class="pipe set">
+          <li><b>Critical walk-ins</b><span>The patient decides, and a GP is not an alternative. This is the strongest evidence.</span></li>
+          <li><b>Other walk-ins</b><span>The patient decides, but primary care may also draw them away.</span></li>
+          <li class="check"><b>Ambulance arrivals</b><span>Routing decides. This is the negative control.</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="feature">
+      <div>
+        <h3><a href="/project#text-to-sql">Asking a warehouse questions in plain English</a></h3>
+        <p>A multi-agent text-to-SQL pipeline that looks up how a metric is defined before it writes a query, then checks its own answer in order of cost. That reduces hallucinated queries and caps the LLM spend on each question.</p>
+        <p class="tools">LLM agents, retrieval-augmented generation, SQL</p>
+      </div>
+      <ol class="pipe">
+  <li><b>Question in plain English</b></li>
+  <li><b>Retrieve the metric definition</b><span>Retrieval finds how retention, churn or revenue is defined before any SQL is written.</span></li>
+  <li><b>Plan against the schema</b><span>The planner sees the real tables and columns.</span></li>
+  <li><b>Profile the live data</b></li>
+  <li><b>Write the SQL and run it</b><span>Errors feed back into a self-correcting loop.</span></li>
+  <li class="check"><b>Validate, cheapest check first</b><span>Metric contracts, then rule-based checks, then an LLM semantic check. Each has its own retry budget.</span></li>
+</ol>
+    </article>
+    <article class="feature">
+      <div>
+        <h3><a href="/gameab">Moving a game’s first gate from level 30 to 40</a></h3>
+        <p>Across 90,189 Cookie Cats players, the later gate lowered seven-day retention by 0.8 percentage points. I recommended keeping the gate at level 30.</p>
+        <p class="tools">Python, bootstrapping, hypothesis testing</p>
+      </div>
+      <div>
+        <p class="fig-title">Players who came back after seven days</p>
+        <ul class="bars">
+          <li><span>Gate at 30</span><span class="track"><i style="--v:1"></i><b>19.0%</b></span></li>
+          <li><span>Gate at 40</span><span class="track"><i class="alt" style="--v:.957"></i><b>18.2%</b></span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="feature">
+      <div>
+        <h3><a href="/hackathon">Matching retrenched workers to jobs</a></h3>
+        <p>I led a team of five at the Google-NTU Tech4Tomorrow Hackathon. Our resume-to-job matcher, RetrenchGoWhere, finished second runner-up among 24 teams.</p>
+        <p class="tools">BERT, Gemini on Vertex AI, Google Cloud</p>
+      </div>
+      <div class="shot"><img src="/images/work/retrenchgowhere.webp" width="1800" height="1060" alt="RetrenchGoWhere start page with fields for job title, industry and resume upload" loading="lazy"></div>
+    </article>
+  </div>
+  <p><a href="/project">All projects and dashboards</a></p>
+</section>
 
-				<!-- Main -->
-					<div id="main">
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="images/project.jpg"/></span>
-								<p>As a STEM Engineer turned Data Analyst, I combine analytical thinking with robust problem-solving skills. My strong foundation in data analytics and proficiency with industry-standard tools enable me to extract valuable insights from complex datasets.</p>
-								<p>With a deep passion for data science and fintech, I'm continuously expanding my expertise to stay at the forefront of these rapidly evolving fields.</p>
+<section class="section wrap" id="experience">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <article class="job">
+      <p class="muted">Sept 2026 to present</p>
+      <div class="job-body">
+        <h3>SingHealth</h3>
+        <p class="muted">Analyst, Data Science, Strategy Management Analytics</p>
+        <ul class="bullets">
+  <li>Designed a difference-in-differences study on about four years of emergency visits and briefed senior leadership on the demand shift, around 1% of total weekly emergency volume, to inform capacity strategy.</li>
+  <li>Analysed more than 1,500 long-stay patients over 24 weekly snapshots and built an unfit-score segmentation to compare the in-house definition with the Ministry of Health’s.</li>
+  <li>Replaced static Excel reports with interactive Tableau dashboards that track KPIs automatically and drill down to individual IDs.</li>
+</ul>
+      </div>
+    </article>
+    <article class="job">
+      <p class="muted">Nov 2024 to Sept 2025</p>
+      <div class="job-body">
+        <h3>Binance</h3>
+        <p class="muted">Data Analyst, Feb to Sept 2025</p>
+        <ul class="bullets">
+  <li>Led KPI standardisation and reporting for the Super App, with central dashboards adopted for management reporting.</li>
+  <li>Segmented users by following behaviour and excluded the high-follow tier, which was confounded by influencer accounts, so the campaign targeted the group it could move.</li>
+  <li>Traced a sharp fall in T-7 retention to seasonal traffic and a change in user mix, and recommended retention campaigns. Retention later recovered to its earlier level.</li>
+  <li>Automated weekly campaign ROI reporting and traced reporting discrepancies back to upstream data model changes.</li>
+</ul>
+        <h4>Data Analyst, Payment Operations</h4>
+        <p class="muted">Early Career Program, Nov 2024 to Feb 2025</p>
+        <ul class="bullets">
+  <li>Found fee exploitation loopholes in cross-border payments between customers, which contributed to policy updates and better automated risk scoring.</li>
+  <li>Analysed payment data averaging more than $200M a day to find where customers dropped out of merchant payments. The findings informed the product roadmap.</li>
+</ul>
+      </div>
+    </article>
+  </div>
+</section>
 
-								<p>
-								   Check out my <a href="#about">experiences</a> and my <a href="/project">projects</a> as a Data Analyst.
-								</p>						
-							</article>
-
-						<!-- Work -->
-						<!-- <article id="project">
-							<h2 class="major">Project</h2>
-							<div style="text-align: center;">
-								<span class="image main"><img src="images/static/project.png"/></span>
-								<a class="button" href="/project" style="margin-bottom: 35px;">CLICK HERE TO VIEW MY PROJECTS</a>							
-							</div>		
-							<p>This platform links you to my portfolio projects showcasing the realm of data analysis, highlighting key data analytics skills such as data visualization tools, dataframe manipulation tools and many more!</p>				
-						</article> -->
-							
-						<!-- About -->
-							<article id="about">
-								<h2 class="major">About</h2>
-								
-								<h3>Experience</h3>
-								<ul style="list-style: none; margin-left: 0;">
-								  <li>
-									<p class="responsive-paragraph">
-										<strong>BAP Data Analyst – Binance – Remote</strong>
-										<span class="date"><strong>Nov 2024 - May 2025</strong></span>
-									</p>
-									<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-										<li>Strong analytical skills in interpreting large volumes of transactional, operational, and customer data.</li>
-										<li>Proficient in data analysis tools: SQL and Python.</li>
-										<li>Experience with data visualization tools such as Tableau.</li>
-										<li>Ability to translate complex findings into simple visualizations and actionable recommendations.</li>
-										<li>Knowledge of machine learning models and experiments.</li>
-										<li>Self-driven team player with the ability to quickly learn and apply new analytical tools and programming languages.</li>
-									</ul>
-								  </li>
-								</ul>
-
-								<ul style="list-style: none; margin-left: 0;">
-									<li>
-										<p class="responsive-paragraph" >
-											<strong>Tech4Tomorrow Hackathon – Google – Singapore</strong>
-											<span class="date"><strong>Mar 2024</strong></span>
-										</p>
-										
-										<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-											<li><strong>Led a team</strong> of 5 members in conducting research on the social impact of economic uncertainty and developing a product solution, advancing to the <strong>finalist round and securing second runner-up</strong> among 24 teams.</li>
-											<li>Orchestrated the development of a resume-job matching platform tailored for retrenched middle-aged professionals, overseeing the full project lifecycle from research to product delivery.</li>
-											<li>Implemented web scraping, data cleaning, job-matching algorithms, and prompt engineering to create a one-stop career portal web application as the product solution.</li>
-											<li>Leveraged AI technologies such as Vertex API, Natural Language Processing, and Classification to enhance the product's functionality.</li>
-											<li>Presented the final product to a judging panel comprising directors from Google and an AI researcher professor from Nanyang Technological University.</li>
-											<li>Utilized Python libraries such as NumPy, Pandas, BeautifulSoup, Scikit-learn.</li>
-											<li><a href="https://www.youtube.com/watch?v=qLfPS_FsDyc" style="margin-bottom: 15px;">Click here to view this project</a></li>
-										</ul>
-									</li>
-								</ul>
-
-								<div class="custom-flex-container">
-									<div class="custom-icons-wrapper">
-										<ul class="custom-icons-list">
-											<li>
-												<a href="https://www.linkedin.com/in/tan-zheng-jie" class="icon brands fa-linkedin">
-													<div class="custom-icon-container"></div>
-												</a>
-												<a href="https://github.com/tzjZhengJie" class="icon brands fa-github">
-													<div class="custom-icon-container"></div>
-												</a>
-											</li>
-										</ul>
-									</div>
-								</div>													  
-							</article>
-
-						<!-- Qualification-->
-							<article id="qualification">
-								<h2 class="major">Education</h2>
-								
-								<h3>Academic</h3>
-								<ul style="list-style: none; margin-left: 0;">
-								  <li>
-									<p class="responsive-paragraph">
-										<strong>Nanyang Technological University</strong>
-										<span class="date"><strong>Aug 2021 - Jun 2024</strong></span>
-									</p>
-									<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-										<li>BEng (Hons), Electrical and Electronic Engineering</li>
-										<li>Specialization: Data Intelligence & Processing, Computer Engineering</li>
-									</ul>
-									<p class="responsive-paragraph"><strong>Relevant Modules:</strong></p>
-									<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-										<li>Database Systems</li>
-										<li>Artificial Intelligence & Data Mining</li>
-										<li>Pattern Recognition & Deep Learning</li>
-										<li>Machine Learning & Applications</li>
-									</ul>
-									<p class="responsive-paragraph"><strong>Online Certificates:</strong></p>
-									<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-										<li>Google Advanced Data Analytics </li>
-										<li>Google Business Intelligence </li>
-										<li>Google Data Analytics</li>
-									</ul>
-									<p class="responsive-paragraph"><strong>Skills: </strong></p>
-									<ul style="list-style-type: disc; margin-top: 0; margin-bottom: 10px; font-size: 13px;">
-										<li> SQL, Python, Machine Learning, Hypothesis Testing, Statistical Inference</li>
-									</ul>
-								  </li>
-								</ul>
-
-								<div class="custom-flex-container">
-									<div class="custom-icons-wrapper">
-										<ul class="custom-icons-list">
-											<li>
-												<a href="https://www.linkedin.com/in/tan-zheng-jie" class="icon brands fa-linkedin"></a>
-												<a href="https://github.com/tzjZhengJie" class="icon brands fa-github"></a>
-												<a href="assets/Resume/Resume.pdf" class="icon fas fa-file"></a>
-												<a href="https://platform.stratascratch.com/user/zhengjie" class="fas fa-poll-h"></a>
-											</li>
-										</ul>
-									</div>
-								</div>									
-							</article>
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Chris, Tan Zheng Jie's Portfolio</p>
-					</footer>
-
-			</div>
-
-		<!-- BG -->
-			<div id="bg">
-				<img src="images/main1.jpg" alt="" />
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<section class="section wrap">
+  <h2>Skills and education</h2>
+  <div class="cols">
+    <div>
+      <h3>Tools</h3>
+      <dl>
+        <div><dt>Analysis</dt><dd>SQL (PostgreSQL, MySQL, Spark SQL), Python (Pandas, PySpark, NumPy), causal inference, A/B testing</dd></div>
+        <div><dt>Dashboards</dt><dd>Tableau, Power BI, Excel</dd></div>
+        <div><dt>Pipelines</dt><dd>Hadoop and Hive, Airflow, ETL and ELT, REST APIs, Git, Make.com</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Education</h3>
+      <dl>
+        <div><dt>Nanyang Technological University</dt><dd>Bachelor of Engineering (Honours), Electrical and Electronic Engineering, 2021 to 2024</dd></div>
+        <div><dt>Specialisation</dt><dd>Info-communication engineering: data intelligence and processing</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Certifications</h3>
+      <dl>
+        <div><dt>Data Engineering</dt><dd>DeepLearning.AI on Coursera, 2026</dd></div>
+        <div><dt>Statistics for Data Science and Business Analysis</dt><dd>Udemy, 2025</dd></div>
+        <div><dt>Google Advanced Data Analytics</dt><dd>Coursera, 2023</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>

@@ -1,238 +1,95 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>A/B Testing</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/project_main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/project_noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Header -->
-					<header id="header">
-						<a class="logo">Introduction to A/B Testing</a>
-					</header>
-
-				<!-- Nav -->
-				<nav id="nav">
-					<ul class="links">
-						<li>
-							<a href="/">Home</a>
-						</li>
-						<li class="active">
-							<a href="/statistics">Back to Projects Homepage</a>
-						</li>	
-					</ul>
-					<ul class="icons">						 
-						<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://github.com/tzjZhengJie" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-						
-						<li>
-							<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau tableau-icon">
-								<span class="circle1">
-								  <img src="images/logo-tableau.png" width="20" height="20" style="filter: invert(1);"></span>
-								<span class="label">Tableau</span>
-							</a>
-						</li>
-					</ul>
-					  
-				</nav>
-
-				<!-- Main -->
-					<div id="main">
-						
-						<!-- Post -->												
-							<section class="post">																						
-								<!-- <header class="major">												
-									<div class="center-image-div">
-										<img src="images/static/da.png" style="margin-top: -30px; border: 1px solid rgba(0, 0, 0, 0.2);">
-
-										<p class="icon-container">
-											<a href="https://github.com/YannKJY/Data-Analyst-Portfolio-Projects/blob/main/Full%20Project/BikeStores%20(SQL%20%2B%20Excel%20%2B%20Tableau).zip" class="icon brands alt fa-github">
-											  <span class="label">GitHub</span>
-											</a>
-										  
-											<a href="https://public.tableau.com/app/profile/yann.kang/viz/BikeStoresDashboard_16840834640260/Dashboard1" class="icon brands alt fa-tableau tableau1-icon">
-											  <img src="images/logo-tableau.png" alt="Tableau Icon" width="22" height="22" style="margin-top: 5px; ">
-											  <span class="label">Tableau</span>
-											</a>
-										  </p>
-
-									</div>
-									
-								</header> -->
-
-								<!-- Text stuff -->
-									<h2 style="margin-top: -40px;">Description:</h2>
-									<li>This project consist of marketing data such as different type of test groups: advertisements and public service announcements.</li>
-									<li>Total amount of "test group" the customers have seen. (total ads)</li>
-									<li>The day where the customer have seen the "test group" the MOST. (most ads day)</li>
-									<li>The time where the customer have seen the largest amount of "test group". (most ad hours)</li>
-									<li>Conversion of customer that have bought the product. (converted) </li>
-									<br><br>
-
-									<h2 style="margin-top: -40px;">Questions to ask:</h2>
-									<li>Which variables have associataion with the customer's conversion rate?</li>
-									<li>What sort of hypothesis test or visualization to analyze the variable?</li>
-									<li>What are the interpretation of my findings?</li>
-									<br>
-										
-									<hr />
-								
-									<header>
-										<h2>Breakdown</h2>
-									</header>
-									<h4 style="margin-top: 60px;">1. Preprocessing</h4>
-									<span class="image fit"><img src="images/static/ab_test/preprocess.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);" /></span>
-									<p>
-										<ul>
-											<li>
-												Started off with cleaning the data, by looking for nulls, empty data, duplicated data and
-                                                removing outliers with IQR method.
-											</li>
-											<li>
-												After cleaning, I proceeded with separating continuous and categorical variables.
-											</li>
-										</ul>
-									</p>
-									<h4 style="margin-top: 60px;">2. Visualization</h4>
-									<p>
-										<span class="image fit"><img src="images/static/ab_test/visualization.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-										<ul>
-											<li>
-										    I proceeded to plot out my continuous variable to see the distribution of the data in a histogram, which helped me understand the overall shape of the data distribution.                                           	
-										</ul> 
-                                        <span class="image fit"><img src="images/static/ab_test/cat_visualization.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-										<ul>
-                                            <li>I also plot out categorical variables on a pie chart in terms of percentage format to understand the efficacy of conversion rate.</li>
-                                        </ul>
-                                    </p>
-
-									<h4 style="margin-top: 60px;">3. Chi-Square Test for Independence</h4>
-									<span class="image fit"><img src="images/static/ab_test/chi-square.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-									<p>
-										<ul>
-											<b>Purpose:</b>
-											<li>
-												Chi-Square Test is used to determine if there is an association between two categorical variables. 
-											</li>
-											<li>Residuals are utilised to determine observations and expectations, while Cramér's V is for the strength of association.</li><br>
-											<b>Interpretations:</b>
-                                
-											<li>There is a association between the day users see the ads and their conversion likelihood. However, cramer's V suggest that this association is relatively weak.</li>
-                                            <li>Users seeing ads most frequently on Monday tend to convert more, while Saturday seems to have the least conversion.</li>
-                                            
-                                            <span class="image fit"><img src="images/static/ab_test/ad_hours.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <li>Proceeding, I did a feature where I categorise the time into "Morning", "Afternoon", "Evening", "Night".</li>
-                                            <li>This will then be tested as well to determine the association between timing and conversion rate.</li>
-
-                                            <span class="image fit"><img src="images/static/ab_test/ad_hours_chi_square.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <b>Interpretations:</b>
-											<li>There is a statistically significant relationship between time slots and conversion rates, although the strength of this association is weak.
-                                            <li>The Afternoon time slot has the highest conversion rates, suggesting it may be the best time to reach users.
-                                        </ul>
-									</p>
-									
-									<h4 style="margin-top: 60px;">4. A/B Test for equality of proportion</h4>
-											<span class="image fit"><img src="images/static/ab_test/z-test.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-											<b>Purpose:</b>
-											<li>The purpose of this test is to evaluate the efficacy of different test groups (categorical variable).</li>
-                                            <li>The test groups consist of advertisements and public service announcements. I want to determine which group performs better.</li>
-                                            <li>This is where the Z-test for two proportions is applied.</li>
-											
-											<span class="image fit"><img src="images/static/ab_test/normalindpower.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>	
-											<b>Explanation:</b>
-											<li>Before I start with the Z-test, I need to check how many samples I need to assume normality.</li>
-                                            <li>This is when NormalIndPower() comes into the play.</li>
-                                            <li>Without an appripriate amount of sample size, this could lead to Type I or Type II errors.</li>
-
-                                            <span class="image fit"><img src="images/static/ab_test/z-test-ct.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <b>Interpretations:</b>
-											<li>A higher Z-statistic (positive) suggests that the first group (success_ad) has a higher proportion compared to the second group (success_psa).</li>	
-                                            <li>This indicates that there is a statistically significant difference in the proportions of conversions between the ad group and the PSA group. The difference in the proportions is not due to random chance.</li>
-                                            <li>However, we have to look into odds ratio to determine the likelihood of converting.</li>
-                                           
-                                            <span class="image fit"><img src="images/static/ab_test/odd_ratio.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <b>Interpretations: </b>
-                                            <li> There is a statistical significant difference in conversion rates between the ad and psa groups.
-                                            <li> The conversion rate in ad group is slightly higher than in the PSA group, however the odds ratio suggest that the users exposed to ad have a lower odds of converting than those exposed to PSA.
-                                            <li> While the ad group had a higher conversion percentage, the odds ratio indicates that users in the PSA group had a better relative chance of converting compared to the ad group, when accounting for odds rather than raw proportions.
-                                    
-                                    <h4 style="margin-top: 60px;">5. Continuous Variable Hypothesis Tests</h4>
-                                            <span class="image fit"><img src="images/static/ab_test/levene_shapiro.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <b>Explanation:</b>
-											<li>Before considering what sort of test I will be using, <b>levene's</b> and <b>shapiro</b> test will be implemented
-                                                to determine the homogenous of variance and normality of the data.
-                                            </li>
-											
-                                            <li>Assumption of normality and equal homogeneity of variance: <b>Independent t-test</b></li>
-                                            <li>Assumption of normality and not equal variances: <b>Welch's t-test</b></li>
-                                            <li>When both assumptions fail:<b> Mann-Whitney U Test</b></li>
-                                            <span class="image fit"><img src="images/static/ab_test/mannu.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-                                            <b>Interpretation:</b>
-											<li>Thus, Mann-Whitney U Test is utilised to determine the significant difference between total ads that the customers seen and conversion rate.</li>
-                                            <li>Following, effect-size is implemented to look at the relationship between the variables.</li>
-                                            
-                                            <li>Strong inverse relationship between conversion and total ads: Users who did not convert saw more ads than those who converted.</li>    
-                                    <h4 style="margin-top: 60px;">6. Conclusion</h4>
-                                        
-											<li>Ads vs. PSAs: While ads showed a marginally higher raw conversion rate, PSAs demonstrated a stronger relative likelihood of conversion based on the odds ratio.</li>
-											<li>Day and time of exposure are critical factors in conversion rates, indicating that strategically timed marketing campaigns could enhance user engagement and attraction.</li>
-											<li>Total ads test indicate that increased ad frequency leads to diminishing conversion rates. Reducing ad exposure while focusing on message quality could improve overall effectiveness.</li>
-
-									<ul class="actions fit" style="margin-top: 100px;">
-										<li><a href="/project" class="button primary fit">Go back to Projects homepage</a></li>
-										<li><a href="#" class="button fit">Back to top</a></li>										
-									</ul>
-							</section>
-						<!--END OF POST-->
-					</div>
-
-				<!-- Footer -->
-				<footer id="footer">						
-					<section class="split contact">							
-						<section>
-							<h3>Social</h3>
-							<ul class="icons alt">						 
-								<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/tzjZhengJie" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								
-								<li>
-									<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau tableau-icon">
-										<span class="circle1">
-											<img src="images/logo-tableau.png" width="20" height="20" style="filter: invert(1);"></span>
-										<span class="label">Tableau</span>
-									</a>
-								</li>															  															  
-							</ul>
-						</section>
-					</section>
-				</footer>
-
-				<!-- Copyright -->
-				<div id="copyright">
-					<ul><li>&copy; Chris, Tan Zheng Jie's Portfolio</li><li></a></li></ul>
-				</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/project_js/jquery.min.js"></script>
-			<script src="assets/project_js/jquery.scrollex.min.js"></script>
-			<script src="assets/project_js/jquery.scrolly.min.js"></script>
-			<script src="assets/project_js/browser.min.js"></script>
-			<script src="assets/project_js/breakpoints.min.js"></script>
-			<script src="assets/project_js/util.js"></script>
-			<script src="assets/project_js/main.js"></script>
-
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing A/B test | Chris Tan Zheng Jie</title>
+  <meta name="description" content="A/B test of ads against public service announcements, with chi-square, z-test and Mann-Whitney analysis.">
+  <link rel="canonical" href="https://chriszj.com/introab">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marketing A/B test | Chris Tan Zheng Jie">
+  <meta property="og:description" content="A/B test of ads against public service announcements, with chi-square, z-test and Mann-Whitney analysis.">
+  <meta property="og:url" content="https://chriszj.com/introab">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<article class="wrap">
+  <header class="page-head"><h1>Do ads convert better than public service announcements?</h1><p class="lede">Most people in this experiment saw ads. A smaller group saw public service announcements (PSAs) in the same slots. Ads did better, by a small margin.</p></header>
+  <div class="case">
+  <dl class="facts">
+    <div><dt>Data</dt><dd>588,101 users before cleaning</dd></div>
+    <div><dt>Method</dt><dd>Two-proportion z-test, chi-square, Mann-Whitney U test</dd></div>
+    <div><dt>Tools</dt><dd>Python, Pandas, SciPy, Statsmodels</dd></div>
+  </dl>
+  <div class="prose">
+<p class="note"><strong>Ads raised the odds of converting by about 24%.</strong> Conversion was 1.32% with ads and 1.07% with PSAs (z = 2.48, one-sided p = 0.007).</p>
+<h2>The main comparison</h2>
+<figure>
+  <p class="fig-title">Conversion rate by group</p>
+  <ul class="bars">
+    <li><span>Ads</span><span class="track"><i style="--v:1"></i><b>1.32%</b></span></li>
+    <li><span>PSAs</span><span class="track"><i class="alt" style="--v:.81"></i><b>1.07%</b></span></li>
+  </ul>
+  <figcaption>339 of 25,654 users converted in the ads sample, and 226 of 21,119 in the PSA group. The odds ratio is 1.24, with a 95% confidence interval of 1.05 to 1.47.</figcaption>
+</figure>
+<p>I ran a power calculation first. Detecting a gap this small with 80% power needs about 25,654 users in each group. The PSA group is a little short of that, so I would treat the size of the gap with some caution.</p>
+<figure>
+  <button class="zoom" style="max-width:887px" type="button" aria-label="Enlarge: Notebook output with the contingency table, z-statistic and p-value"><img src="/images/work/introab-ztest.webp" width="887" height="342" alt="Notebook output with the contingency table, z-statistic and p-value" loading="lazy"></button>
+  <figcaption>Contingency table and z-test in the notebook.</figcaption>
+</figure>
+<h2>Day and time</h2>
+<p>Conversion was associated with the day and time a user saw the most ads. Monday and the afternoon did best, and Saturday did worst.</p>
+<p>Both associations are statistically significant and very weak. Cramér’s V is about 0.02 for the day and 0.01 for the time, so timing alone is unlikely to change results much.</p>
+<figure>
+  <button class="zoom" style="max-width:812px" type="button" aria-label="Enlarge: Chi-square output for day of week, with Cramér’s V of 0.0195"><img src="/images/work/introab-day.webp" width="812" height="372" alt="Chi-square output for day of week, with Cramér’s V of 0.0195" loading="lazy"></button>
+  <figcaption>Chi-square test for the day of the week.</figcaption>
+</figure>
+<h2>More ads, more conversions?</h2>
+<p>People who converted had seen more ads than people who had not. The rank-biserial correlation is 0.59 in size, far stronger than anything else in the data.</p>
+<figure>
+  <button class="zoom" style="max-width:1367px" type="button" aria-label="Enlarge: Mann-Whitney U test comparing total ads seen by converted and unconverted users"><img src="/images/work/introab-mannwhitney.webp" width="1367" height="397" alt="Mann-Whitney U test comparing total ads seen by converted and unconverted users" loading="lazy"></button>
+  <figcaption>Total ads seen, compared between users who converted and users who did not.</figcaption>
+</figure>
+<p>It would be easy to conclude that showing more ads causes more sales. This data cannot show that. Nobody randomised how many ads each person saw, and people who browse more may see more ads and buy more anyway.</p>
+<h2>What I would do next</h2>
+<p>Keep the ads, and run a separate test that randomises how many each person sees. I explain the reasoning on the <a href="/causal-inference">causal inference page</a>.</p>
+  </div>
+  </div>
+  <nav class="next" aria-label="More work"><a href="/project">All work</a><a href="/Crimerate">Next: assault rates across US states</a></nav>
+</article>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>
