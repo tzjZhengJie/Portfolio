@@ -1,0 +1,12 @@
+# chriszj.com
+
+Chris Tan Zheng Jie's data analyst portfolio. Plain HTML, CSS and JavaScript with no build step.
+
+- Pages are the `.html` files in the root. GitHub Pages serves `/project` from `project.html`.
+- `assets/css/site.css` holds every style. Colours are the variables at the top.
+- `assets/js/did.js` draws the difference-in-differences chart. Its data is simulated.
+- `assets/Resume/Resume.pdf` is the public resume. Replace it in place, and keep phone numbers out of it.
+
+Preview locally with `npm start`, then open http://localhost:3000.
+
+The font is Archivo, under the SIL Open Font License (see `assets/fonts`).

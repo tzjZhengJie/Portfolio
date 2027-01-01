@@ -1,174 +1,101 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Chris's Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/project_main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/project_noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work by Chris Tan Zheng Jie</title>
+  <meta name="description" content="Causal inference, A/B tests, AI pipelines and dashboards by data analyst Chris Tan Zheng Jie.">
+  <link rel="canonical" href="https://chriszj.com/project">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work by Chris Tan Zheng Jie">
+  <meta property="og:description" content="Causal inference, A/B tests, AI pipelines and dashboards by data analyst Chris Tan Zheng Jie.">
+  <meta property="og:url" content="https://chriszj.com/project">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project" aria-current="page">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-head wrap">
+  <h1>Work</h1>
+  <p class="lede">Experiments, AI pipelines and dashboards, from my jobs and from independent projects.</p>
+  <nav class="jump" aria-label="On this page"><a href="#statistics">Causal inference and statistics</a><a href="#ai">AI and machine learning</a><a href="#dashboards">Dashboards</a></nav>
+</section>
 
-				<!-- Header -->
-					<header id="header">
-						<ul class="logo">Dashboard Project</ul>
-					</header>
+<section class="wrap section" id="statistics">
+  <h2>Causal inference and statistics</h2>
+  <div class="items">
+    <article class="item"><p class="muted">SingHealth</p><div><h3><a href="/causal-inference">Did a new hospital pull patients away?</a></h3><p>A quasi-experiment on about 450,000 emergency visits. The strongest evidence was a drop of about 30% among critical-triage walk-ins from the north.</p><p class="tools">Difference-in-differences, negative control</p></div></article>
+    <article class="item"><p class="muted">SingHealth</p><div><h3>A long-stay flag nobody could act on</h3><p>Across more than 1,500 patients and 24 weekly snapshots, about 96% of those flagged for staying over 21 days were unfit throughout. I built an unfit score, the share of observed weeks a patient was unfit, and compared the flag with the Ministry of Health definition of over 14 days and fit. The work went to the C-suite and supported the decision to sunset the metric.</p><p class="tools">Segmentation, metric design</p></div></article>
+    <article class="item"><div class="shot"><img src="/images/work/gameab-bootstrap.webp" width="613" height="453" alt="Two bootstrap distributions of day-one retention, with gate 30 to the right of gate 40" loading="lazy"></div><div><h3><a href="/gameab">Moving a game’s first gate from level 30 to 40</a></h3><p>An A/B test on 90,189 Cookie Cats players. The later gate lowered seven-day retention by 0.8 percentage points.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
+    <article class="item"><div class="shot"><img src="/images/work/introab-distributions.webp" width="1012" height="478" alt="Histograms of total ads seen and the hour with the most ads" loading="lazy"></div><div><h3><a href="/introab">Do ads convert better than public service announcements?</a></h3><p>Ads raised the odds of converting by about 24%. Timing mattered too, but only weakly.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
+    <article class="item"><div class="shot"><img src="/images/work/crime-heatmap.webp" width="1046" height="928" alt="Correlation heatmap of state-level variables" loading="lazy"></div><div><h3><a href="/Crimerate">What moves with assault rates across US states?</a></h3><p>A correlation study of state demographics, climate and crime, with the limits of correlation spelled out.</p><p class="tools">Python, Pandas, SciPy, Seaborn</p></div></article>
+  </div>
+</section>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li>
-								<a href="/">Home</a>
-							</li>
-							<li class="active">
-								<a>Dashboard</a>
-							</li>	
-							<li class="links">
-								<a href="/statistics">Statistics</a>
-							</li>
-							<li class="links">
-								<a href="/aiml">AI/ML</a>
-							</li>			
-						</ul>
-						<ul class="icons">						 
-							<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/tzjZhengJie/" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-							
-							<li>
-								<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau tableau-icon">
-									<span class="circle1">
-								  	<img src="images/logo-tableau.png" width="20" height="20" style="filter: invert(1);"></span>
-									<span class="label">Tableau</span>
-								</a>
-							</li>
-						</ul>
-						  
-					</nav>
+<section class="wrap section" id="ai">
+  <h2>AI and machine learning</h2>
+  <div class="split" id="text-to-sql">
+    <div>
+      <h3>Asking a warehouse questions in plain English</h3>
+      <p>Language models write fluent SQL that can still be wrong about what “retention” means. This pipeline looks up the metric’s definition first, plans against the real schema and profiles the live data before it commits to a query.</p>
+      <p>Checking is ordered by cost. Cheap contract and rule checks catch what they can, so the LLM check only runs on what is left. Separate retry budgets cap the spend on each question.</p>
+      <p class="tools">Independent project, Oct 2025 to present. LLM agents, retrieval-augmented generation, SQL</p>
+    </div>
+    <ol class="pipe">
+  <li><b>Question in plain English</b></li>
+  <li><b>Retrieve the metric definition</b><span>Retrieval finds how retention, churn or revenue is defined before any SQL is written.</span></li>
+  <li><b>Plan against the schema</b><span>The planner sees the real tables and columns.</span></li>
+  <li><b>Profile the live data</b></li>
+  <li><b>Write the SQL and run it</b><span>Errors feed back into a self-correcting loop.</span></li>
+  <li class="check"><b>Validate, cheapest check first</b><span>Metric contracts, then rule-based checks, then an LLM semantic check. Each has its own retry budget.</span></li>
+</ol>
+  </div>
+  <div class="items">
+    <article class="item"><div class="shot"><img src="/images/work/retrenchgowhere.webp" width="1800" height="1060" alt="RetrenchGoWhere start page" loading="lazy"></div><div><h3><a href="/hackathon">Matching retrenched workers to jobs</a></h3><p>RetrenchGoWhere reads a resume and suggests relevant openings and courses. Second runner-up among 24 teams at the Google-NTU Tech4Tomorrow Hackathon.</p><p class="tools">BERT, Gemini on Vertex AI, Google Cloud, BeautifulSoup</p></div></article>
+  </div>
+</section>
 
-				<!-- Main -->
-					<div id="main">	
-						<!-- Posts -->
-						<section class="posts">
-								<article>										
-									<header>
-										<h2>Spotify Dashboard</h2>									
-									</header>
-									<a class="image fit"><img src="images/static/spotify.jpg" style="border: 1px solid rgba(0, 0, 0, 0.2)"/></a>
-									<ul class="project-details">
-										<li>Added new measures that utilise the current data in the dataset and produce new insights such as average streams per year</li>
-										<li>Understanding basic tools in Power BI such as slicers, drop down bars, etc, to promote user-friendly interface</li>
-										<b>Skills Applied:</b>
-										<div class="flex gap-2 mt-2">
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">Power BI</span>
-										</div>
-									</ul>
-									<!-- <ul class="actions special">
-										<li><a class="button">View Project</a></li>
-									</ul> -->
-										
-								</article>	
-								<article>
-									<header>
-										<h2>Employee's Dashboard</h2>									
-									</header>
-									<a class="image fit"><img src="images/static/company_abc.png" style="border: 1px solid rgba(0, 0, 0, 0.2)"/></a>
-									<ul class="project-details">
-										<li>Data cleaning with Python; utilised Pandas library to clean and transform data</li>
-										<li>Utilised SQL to do feature engineering; frequency of employee coming into different timeslot, how many days are the employees working per week, etc.</li>
-										<li>Utilised DAX to add leading zeros to the employee ID.</li>
-										<b>Skills Applied:</b>
-										<div class="flex gap-2 mt-2">
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">SQL</span>
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">Python</span>
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">Power BI</span>
-										</div>
-									</ul>
-								</article>	
-
-								<article>
-									<header>
-										<h2>Netflix Dashboard</h2>									
-									</header>
-									<a class="image fit"><img src="images/static/netflix_dashboard.png" style="border: 1px solid rgba(0, 0, 0, 0.2)"/></a>
-									<ul class="project-details">
-										<li> Visualise demographics and psychographics such as "Age", "Ratings", "Genre", and "Country".</li>
-										<li>Understanding basic tools such as "Packed-bubbles", "Horinzontal Bar Chart", "Area Chart", and "Geographic Map".</li>
-										<b>Skills Applied:</b>
-										<div class="flex gap-2 mt-2">
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">Tableau</span>
-										</div>
-									</ul>
-								</article>	
-
-								<article>
-									<header>
-										<h2>Coffee Sales Dashboard</h2>									
-									</header>
-									<a class="image fit"><img src="images/static/excel_coffee_dashboard.png" style="border: 1px solid rgba(0, 0, 0, 0.2)"/></a>
-									<ul class="project-details">
-										<li>Data preparation and cleaning in Excel to ensure consistency and accuracy</li>
-										<li>Utilised pivot tables for visualisation of data, allowing dynamic updates as filters changes</li>
-										<li>Adding slicers for easy filtering and data segmentation, and using timeline to filter specific date ranges.</li>
-										<li>Familiarised with Excel functions such as XLOOPUP, INDEX, MATCH, IFERROR, etc.</li>
-										<b>Skills Applied:</b>
-										<div class="flex gap-2 mt-2">
-											<span class="rounded-full border p-2 text-xs hover:bg-slate-600 hover:cursor-none">Excel</span>
-										</div>
-									</ul>
-								</article>
-																
-								<article>							
-									<ul class="actions special">
-										<li><a href="#" class="button primary">Return to the top</a></li>
-									</ul>
-								</article>	
-						</section>									
-					</div>
-
-				<!-- Footer -->
-					<footer id="footer">						
-						<section class="split contact">							
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">			
-									<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/tzjZhengJie" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-									<li>
-										<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau">
-											<span class="circle">
-												<img src="images/logo-tableau.png" width="20" height="20">
-										  	</span>
-										  	<span class="label">Tableau</span>
-										</a>
-									</li>																	  
-																								  
-								</ul>
-							</section>
-						</section>
-					</footer>
-
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Chris, Tan Zheng Jie's Portfolio</li><li></a></li></ul>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/project_js/jquery.min.js"></script>
-			<script src="assets/project_js/jquery.scrollex.min.js"></script>
-			<script src="assets/project_js/jquery.scrolly.min.js"></script>
-			<script src="assets/project_js/browser.min.js"></script>
-			<script src="assets/project_js/breakpoints.min.js"></script>
-			<script src="assets/project_js/util.js"></script>
-			<script src="assets/project_js/main.js"></script>
-			<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-	</body>
+<section class="wrap section" id="dashboards">
+  <h2>Dashboards</h2>
+  <div class="dash">
+    <article><button class="zoom" type="button" aria-label="Enlarge: Coffee sales dashboard with sales over time, sales by country and top customers"><img src="/images/work/coffee.webp" width="1470" height="764" alt="Coffee sales dashboard with sales over time, sales by country and top customers" loading="lazy"></button><h3>Coffee sales</h3><p>Cleaned and joined the order data in Excel, then built pivot charts with slicers and a timeline so anyone can filter by date, roast or size.</p><p class="tools">Excel</p></article>
+    <article><button class="zoom" type="button" aria-label="Enlarge: Netflix dashboard with a world map, ratings, top genres and titles over time"><img src="/images/work/netflix.webp" width="1088" height="605" alt="Netflix dashboard with a world map, ratings, top genres and titles over time" loading="lazy"></button><h3>Netflix catalogue</h3><p>Maps the catalogue by country, rating and genre, and shows how it grew over time.</p><p class="tools">Tableau</p></article>
+    <article><button class="zoom" type="button" aria-label="Enlarge: Spotify dashboard with average streams per year and streams by track"><img src="/images/work/spotify.webp" width="1088" height="605" alt="Spotify dashboard with average streams per year and streams by track" loading="lazy"></button><h3>Spotify streams</h3><p>Adds new measures such as average streams per year, with filters for artist, track and date.</p><p class="tools">Power BI</p></article>
+    <article><button class="zoom" type="button" aria-label="Enlarge: Employee attendance dashboard with entries per day, per week and by time slot"><img src="/images/work/attendance.webp" width="963" height="537" alt="Employee attendance dashboard with entries per day, per week and by time slot" loading="lazy"></button><h3>Employee attendance</h3><p>Cleaned entry records in Python and engineered features in SQL, such as how many days a week each person came in and at what time.</p><p class="tools">SQL, Python, Power BI</p></article>
+  </div>
+  <p style="margin-top:2.5rem">More on <a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">my Tableau Public profile</a>.</p>
+</section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>

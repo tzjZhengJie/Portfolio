@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal inference, by Chris Tan Zheng Jie</title>
+  <meta name="description" content="An interactive difference-in-differences simulator, and how I measured the effect of a new hospital on emergency demand.">
+  <link rel="canonical" href="https://chriszj.com/causal-inference">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Causal inference, by Chris Tan Zheng Jie">
+  <meta property="og:description" content="An interactive difference-in-differences simulator, and how I measured the effect of a new hospital on emergency demand.">
+  <meta property="og:url" content="https://chriszj.com/causal-inference">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/did.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference" aria-current="page">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="page-head wrap">
+  <h1>What would have happened otherwise?</h1>
+  <p class="lede">That is the question behind causal inference. You only ever see the world where the change happened, so you have to build a credible version of the one where it didn’t.</p>
+</section>
+
+<section class="wrap section" aria-labelledby="try">
+  <div class="intro-grid">
+    <h2 id="try">Try to fool the estimate</h2>
+    <div>
+      <p>This simulated business has two groups, and something happens to one of them after week 30. You set the true effect. Three common methods then try to recover it without knowing your answer.</p>
+      <p>Raise the shared trend and the before-and-after comparison goes wrong. Make the groups drift apart and difference-in-differences goes wrong too.</p>
+    </div>
+  </div>
+  <div class="did sim" data-did>
+    <div>
+      <div class="did-top"><ul class="legend">
+  <li><span class="key"></span>Treated group</li>
+  <li><span class="key cf"></span>Expected without the change</li>
+  <li><span class="key control"></span>Comparison group</li>
+  <li><span class="key gap"></span>Estimated effect</li>
+</ul><p class="muted">Simulated weekly counts</p></div>
+      <div class="plot"></div>
+    </div>
+    <form class="controls" id="did-controls" aria-label="Simulation settings">
+        <label>True effect<output name="effect-out"></output>
+          <input type="range" name="effect" min="-50" max="30" step="1" value="-34"><span class="hint">What the change really did, per week</span></label>
+        <label>Shared trend<output name="shared-out"></output>
+          <input type="range" name="shared" min="-30" max="30" step="1" value="18"><span class="hint">Growth or decline that hits both groups</span></label>
+        <label>Groups drifting apart<output name="drift-out"></output>
+          <input type="range" name="drift" min="-40" max="40" step="1" value="0"><span class="hint">A trend only the treated group has</span></label>
+        <label>Noise<output name="noise-out"></output>
+          <input type="range" name="noise" min="0" max="10" step="1" value="3"><span class="hint">Random week-to-week variation</span></label>
+        <div class="actions"><button class="btn" type="button" id="resample">New random data</button><button class="btn" type="reset">Reset</button></div>
+    </form>
+    <div class="reads">
+      <table>
+        <thead><tr><th scope="col">Method</th><th scope="col">Estimate</th><th scope="col">Error</th></tr></thead>
+        <tbody class="num">
+          <tr><th scope="row">True effect</th><td id="r-truth"></td><td></td></tr>
+          <tr><th scope="row">Before and after</th><td id="r-before"></td><td id="e-before"></td></tr>
+          <tr><th scope="row">Treated against comparison</th><td id="r-groups"></td><td id="e-groups"></td></tr>
+          <tr class="win"><th scope="row">Difference-in-differences</th><td id="r-did"></td><td id="e-did"></td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" id="verdict" role="status"></p>
+      <details><summary>Show the weekly data</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Weekly data"><table class="num"><thead><tr><th scope="col">Week</th><th scope="col">Treated</th><th scope="col">Expected</th><th scope="col">Comparison</th></tr></thead><tbody id="did-rows"></tbody></table></div>
+      </details>
+    </div>
+  </div>
+  <noscript><p class="note">The simulator needs JavaScript. The case study below does not.</p></noscript>
+</section>
+
+<section class="wrap section" aria-labelledby="ed">
+  <h2 id="ed">Did a new hospital pull patients away?</h2>
+  <div class="case">
+    <dl class="facts">
+      <div><dt>Where</dt><dd>SingHealth, Strategy Management Analytics</dd></div>
+      <div><dt>Data</dt><dd>About 450,000 emergency visits over about four years</dd></div>
+      <div><dt>Method</dt><dd>Difference-in-differences with a negative control</dd></div>
+      <div><dt>Audience</dt><dd>Senior leadership</dd></div>
+    </dl>
+    <div class="prose">
+      <p class="note"><strong>The strongest evidence points to a drop of about 30%.</strong> That is the fall in attendance by critical-triage walk-ins from Singapore’s northern region after a competing hospital opened.</p>
+      <h2>The problem</h2>
+      <p>A competing hospital opened and leadership needed to know how much emergency demand had moved. Comparing attendance before and after could not answer that, because primary-care alternatives can also draw patients away from an emergency department.</p>
+      <h2>Building a comparison group</h2>
+      <p>Nobody randomises where a hospital opens, so I used geography. Each patient’s nearest emergency department placed them in the treatment group or the control group. The control group shows what would have happened in the north if nothing had opened.</p>
+      <h2>Separating the explanations</h2>
+      <p>I then split visits by how the patient came to be there. Each group carries different information about the cause.</p>
+      <table class="study stack">
+        <thead><tr><th scope="col">Visits</th><th scope="col">Who picks the hospital</th><th scope="col">Could primary care explain a drop?</th><th scope="col">Role</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Critical walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Strongest evidence</td></tr>
+          <tr><th scope="row">Other walk-ins</th><td data-l="Who picks the hospital">The patient</td><td data-l="Could primary care explain a drop">Yes</td><td data-l="Role">Mixed signal</td></tr>
+          <tr><th scope="row">Ambulance arrivals</th><td data-l="Who picks the hospital">Ambulance routing</td><td data-l="Could primary care explain a drop">No</td><td data-l="Role">Negative control</td></tr>
+        </tbody>
+      </table>
+      <p>Critical-triage walk-ins chose where to go, and a clinic was never a realistic substitute. A fall in that group is hard to explain by anything except the new hospital.</p>
+      <h2>What leadership did with it</h2>
+      <p>The shift came to around 1% of total weekly emergency volume. I briefed senior leadership on it, and the finding informed emergency capacity strategy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="more">
+  <h2 id="more">The same question in other work</h2>
+  <div class="items">
+    <article class="item"><p class="muted">When you can randomise</p><div><h3><a href="/gameab">Cookie Cats gate test</a></h3><p>Players were split between two versions, so the comparison group comes for free. What remains is judging how large and how certain the difference is.</p></div></article>
+    <article class="item"><p class="muted">When exposure isn’t random</p><div><h3><a href="/introab">Marketing ads test</a></h3><p>Ads against public service announcements is a clean comparison. How many ads each person saw is not, even though the correlation is much stronger.</p></div></article>
+    <article class="item"><p class="muted">When a group is confounded</p><div><h3>Binance campaign targeting</h3><p>Users who followed the most accounts looked like the obvious target. Influencer accounts confounded that tier, so I excluded it and prioritised the medium-follow group.</p></div></article>
+  </div>
+</section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

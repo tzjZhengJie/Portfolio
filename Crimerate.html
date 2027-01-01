@@ -1,188 +1,97 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Crime Rates Statistical Analysis</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/project_main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/project_noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Header -->
-					<header id="header">
-						<a class="logo">Introduction to Statistical Analysis with crimerate</a>
-					</header>
-
-				<!-- Nav -->
-				<nav id="nav">
-					<ul class="links">
-						<li>
-							<a href="/">Home</a>
-						</li>
-						<li class="active">
-							<a href="/statistics">Back to Projects Homepage</a>
-						</li>	
-					</ul>
-					<ul class="icons">						 
-						<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://github.com/tzjZhengJie" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-						
-						<li>
-							<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau tableau-icon">
-								<span class="circle1">
-								  <img src="images/logo-tableau.png" width="20" height="20" style="filter: invert(1);"></span>
-								<span class="label">Tableau</span>
-							</a>
-						</li>
-					</ul>
-					  
-				</nav>
-
-				<!-- Main -->
-					<div id="main">
-						
-						<!-- Post -->												
-							<section class="post">																						
-								<!-- <header class="major">												
-									<div class="center-image-div">
-										<img src="images/static/da.png" style="margin-top: -30px; border: 1px solid rgba(0, 0, 0, 0.2);">
-
-										<p class="icon-container">
-											<a href="https://github.com/YannKJY/Data-Analyst-Portfolio-Projects/blob/main/Full%20Project/BikeStores%20(SQL%20%2B%20Excel%20%2B%20Tableau).zip" class="icon brands alt fa-github">
-											  <span class="label">GitHub</span>
-											</a>
-										  
-											<a href="https://public.tableau.com/app/profile/yann.kang/viz/BikeStoresDashboard_16840834640260/Dashboard1" class="icon brands alt fa-tableau tableau1-icon">
-											  <img src="images/logo-tableau.png" alt="Tableau Icon" width="22" height="22" style="margin-top: 5px; ">
-											  <span class="label">Tableau</span>
-											</a>
-										  </p>
-
-									</div>
-									
-								</header> -->
-
-								<!-- Text stuff -->
-									<h2 style="margin-top: -40px;">Description:</h2>
-									<li>This project consists of various datasets that contain data such as demographics of different states, regions, gender, illiteracy, etc. Following with
-										different types of crimes such as rape, murder, and assault</li>
-									<li>The objective is to find which variable have a statistical significance towards assault variable.</li>
-									<br><br>
-									
-									<h2 style="margin-top: -40px;">Summary:</h2>
-									<li>Cleaned and renamed variables, dropped unnecessary columns, and concatenated data into a single dataframe.</li>
-									<li>Created new columns via feature engineering, applied logarithmic scaling, and standardized data formats.</li>
-									<li>Identified variables significant to assault crime rate using Pearson Correlation Testing.</li>
-									<br>
-									<h4>Skills Applied: <span class="skills">Python, Inferential Statistics </span></h4>
-										
-									<hr />
-								
-									<header>
-										<h2>Breakdown</h2>
-									</header>
-									<h4 style="margin-top: 60px;">1. Preprocessing</h4>
-									<span class="image fit"><img src="images/static/crimerate/preprocess.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);" /></span>
-									<p>
-										<ul>
-											<li>
-												In the initial stages of my project, I began by examining multiple csv files containing data on crime rates and demographics of 
-												various United States States and regions.
-											</li>
-											<li>
-												Subsequently, I studied the data and identified the need for <b>data preprocessing</b> to ensure that the data is clean, before considering what dataframe to 
-												utilised for my analysis; dropping columns that are not needed, and changing variable names to a much more suitable name.
-											</li>
-										</ul>
-									</p>
-									<h4 style="margin-top: 60px;">2. Feature Engineering</h4>
-									<p>
-										<span class="image fit"><img src="images/static/crimerate/feature_urban_rural.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-										<ul>
-											<li>
-												I proceeded with feature engineering by creating new columns or grouping my data that would be useful for my analysis.			
-											</li>
-											<li>For example, I grouped the population of urban and rural areas into percentage format, to better understand the distribution of population across different regions.</li>
-											<span class="image fit"><img src="images/static/crimerate/lang_long.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-											<li>Additionally, I grouped by langitude and longitude with its measure into like tropical, sub-tropical, temperate, equator, west hemisphere, etc.</li>
-										</ul> 
-									</p>
-
-									<h4 style="margin-top: 60px;">3. Pearson Correlation Testing</h4>
-									<span class="image fit"><img src="images/static/crimerate/pearson.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-									<p>
-										<ul>
-											<li>
-												Lastly, through the implementation of the pearson correlation, I was able to identify my null hypothesis, and alternative hypothesis. With pearson
-												correlation (p-value), I was able to find out which variables are linearly-statistical significant to assault crime rate.
-											</li>
-											<span class="image fit"><img src="images/static/crimerate/heatmap.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-											<li>Additionally, a heatmap was generated to visually inspect the correlation between all variables.</li>
-										</ul>
-									</p>
-									
-									<h4 style="margin-top: 60px;">4. Conclusion</h4>
-											<span class="image fit"><img src="images/static/crimerate/conclusion.png" alt="" style="border: 1px solid rgba(0, 0, 0, 0.2);"/></span>
-											<li>Through own hypothesis, I was able to come out with conclusions on which variables are statistically signficant in correspond to assult rate.</li>
-											
-											<h4 style="margin-top: 60px;">5. improvements</h4>		
-											<li>Additionally, there are some improvements to this project, for example I should've done Spearman correlation test for monotonic relationship.
-												I assumed the variables are in a linear relationship, which may not be the case.</li>
-											<li>I could've add on Confidence Interval to assess the correlation test to provide precision and reliability of my correlation estimates.</li>
-									
-									<ul class="actions fit" style="margin-top: 100px;">
-										<li><a href="/project" class="button primary fit">Go back to Projects homepage</a></li>
-										<li><a href="#" class="button fit">Back to top</a></li>										
-									</ul>
-							</section>
-						<!--END OF POST-->
-					</div>
-
-				<!-- Footer -->
-				<footer id="footer">						
-					<section class="split contact">							
-						<section>
-							<h3>Social</h3>
-							<ul class="icons alt">						 
-								<li><a href="https://www.linkedin.com/in/tan-zheng-jie/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/tzjZhengJie" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								
-								<li>
-									<a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes" class="icon brands alt fa-tableau tableau-icon">
-										<span class="circle1">
-											<img src="images/logo-tableau.png" width="20" height="20" style="filter: invert(1);"></span>
-										<span class="label">Tableau</span>
-									</a>
-								</li>															  															  
-							</ul>
-						</section>
-					</section>
-				</footer>
-
-				<!-- Copyright -->
-				<div id="copyright">
-					<ul><li>&copy; Chris, Tan Zheng Jie's Portfolio</li><li></a></li></ul>
-				</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/project_js/jquery.min.js"></script>
-			<script src="assets/project_js/jquery.scrollex.min.js"></script>
-			<script src="assets/project_js/jquery.scrolly.min.js"></script>
-			<script src="assets/project_js/browser.min.js"></script>
-			<script src="assets/project_js/breakpoints.min.js"></script>
-			<script src="assets/project_js/util.js"></script>
-			<script src="assets/project_js/main.js"></script>
-
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assault rates across US states | Chris Tan Zheng Jie</title>
+  <meta name="description" content="Correlation study of US state demographics, climate and crime rates.">
+  <link rel="canonical" href="https://chriszj.com/Crimerate">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Assault rates across US states | Chris Tan Zheng Jie">
+  <meta property="og:description" content="Correlation study of US state demographics, climate and crime rates.">
+  <meta property="og:url" content="https://chriszj.com/Crimerate">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<article class="wrap">
+  <header class="page-head"><h1>What moves with assault rates across US states?</h1><p class="lede">I joined state demographics with crime rates and tested which variables are linearly related to assault.</p></header>
+  <div class="case">
+  <dl class="facts">
+    <div><dt>Data</dt><dd>US state demographics and arrest rates</dd></div>
+    <div><dt>Method</dt><dd>Pearson correlation</dd></div>
+    <div><dt>Tools</dt><dd>Python, Pandas, SciPy, Seaborn</dd></div>
+  </dl>
+  <div class="prose">
+<p class="note"><strong>Assault moves most closely with other violent crime.</strong> Among the demographic variables, life expectancy has the strongest relationship, and it is negative.</p>
+<figure>
+  <p class="fig-title">Correlation with assault rate</p>
+  <ul class="bars signed">
+    <li><span>Murder</span><span class="track"><span class="neg"></span><span class="pos"><i style="--v:0.912"></i><b>0.73</b></span></span></li>
+    <li><span>Rape</span><span class="track"><span class="neg"></span><span class="pos"><i style="--v:0.887"></i><b>0.71</b></span></span></li>
+    <li><span>Illiteracy</span><span class="track"><span class="neg"></span><span class="pos"><i style="--v:0.587"></i><b>0.47</b></span></span></li>
+    <li><span>Urban population</span><span class="track"><span class="neg"></span><span class="pos"><i style="--v:0.400"></i><b>0.32</b></span></span></li>
+    <li><span>Frost</span><span class="track"><span class="neg"><i style="--v:0.562"></i><b>−0.45</b></span><span class="pos"></span></span></li>
+    <li><span>Latitude</span><span class="track"><span class="neg"><i style="--v:0.600"></i><b>−0.48</b></span><span class="pos"></span></span></li>
+    <li><span>Life expectancy</span><span class="track"><span class="neg"><i style="--v:0.787"></i><b>−0.63</b></span><span class="pos"></span></span></li>
+  </ul>
+  <figcaption>Pearson correlation for the variables with p below 0.05. Rural population is left out because it mirrors urban population.</figcaption>
+</figure>
+<h2>Preparing the data</h2>
+<p>The data came as separate files. I merged them by state, renamed and dropped columns, applied a log scale and turned population counts into urban and rural shares. I also grouped latitude and longitude into climate bands and hemispheres.</p>
+<figure>
+  <button class="zoom" style="max-width:1092px" type="button" aria-label="Enlarge: Python code grouping latitude and longitude into named regions"><img src="/images/work/crime-features.webp" width="1092" height="472" alt="Python code grouping latitude and longitude into named regions" loading="lazy"></button>
+  <figcaption>Turning coordinates into climate bands and hemispheres.</figcaption>
+</figure>
+<h2>Testing each variable</h2>
+<p>I ran a Pearson test for each numeric variable against assault and kept those with p below 0.05. The heatmap shows how the variables relate to each other as well.</p>
+<figure>
+  <button class="zoom" style="max-width:1046px" type="button" aria-label="Enlarge: Heatmap of correlations between all state-level variables"><img src="/images/work/crime-heatmap.webp" width="1046" height="928" alt="Heatmap of correlations between all state-level variables" loading="lazy"></button>
+  <figcaption>Correlations between all numeric variables.</figcaption>
+</figure>
+<figure>
+  <button class="zoom" style="max-width:966px" type="button" aria-label="Enlarge: Notebook output listing correlations and p-values with assault"><img src="/images/work/crime-pearson.webp" width="966" height="683" alt="Notebook output listing correlations and p-values with assault" loading="lazy"></button>
+  <figcaption>Test results in the notebook, sorted by p-value.</figcaption>
+</figure>
+<h2>What this does not show</h2>
+<p>None of these is evidence of a cause. Colder states have lower assault rates here, but latitude and frost also travel with income, schooling and city size.</p>
+<p>There are two things I would improve. A Spearman test would pick up relationships that are consistent but not linear, and confidence intervals would show how precise each correlation is.</p>
+  </div>
+  </div>
+  <nav class="next" aria-label="More work"><a href="/project">All work</a><a href="/hackathon">Next: matching retrenched workers to jobs</a></nav>
+</article>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>
