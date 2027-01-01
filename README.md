@@ -10,6 +10,8 @@ Chris Tan Zheng Jie's data analyst portfolio. Plain HTML, CSS and JavaScript wit
 - `assets/js/motion.js` holds the home page scroll story, scroll reveals and page transitions. It does nothing when a visitor asks for reduced motion.
 - `assets/Resume/Resume.pdf` is the public resume. Replace it in place, and keep phone numbers out of it.
 
+Pages load CSS and JavaScript with a version, such as `site.css?v=1a2b3c4d`. Browsers keep these files for about ten minutes, so change the version in every page whenever you edit one. Otherwise returning visitors get the new page with the old styles.
+
 Preview locally with `npm start`, then open http://localhost:3000.
 
 The font is Archivo, under the SIL Open Font License (see `assets/fonts`).
