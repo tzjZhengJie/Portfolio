@@ -4,18 +4,20 @@
 (() => {
   const root = document.querySelector("[data-map]");
   if (!root) return;
-  const W = 1145, H = 709, EVENT = 26, WEEKS = 52;
+  const W = 1145, H = 662, EVENT = 26, WEEKS = 52;
   // label: where the name sits relative to the marker
   const HOSPITALS = {
-    woodlands: { name: "Woodlands", full: "Woodlands Hospital", cluster: "NHG Health", x: 368, y: 198, label: "b" },
-    ktph: { name: "Khoo Teck Puat", full: "Khoo Teck Puat Hospital", cluster: "NHG Health", x: 508, y: 178, label: "b" },
-    sengkang: { name: "Sengkang", full: "Sengkang General Hospital", cluster: "SingHealth", x: 708, y: 212, label: "b" },
-    changi: { name: "Changi", full: "Changi General Hospital", cluster: "SingHealth", x: 862, y: 258, label: "b" },
-    ttsh: { name: "Tan Tock Seng", full: "Tan Tock Seng Hospital", cluster: "NHG Health", x: 579, y: 388, label: "t" },
-    sgh: { name: "Singapore General", full: "Singapore General Hospital", cluster: "SingHealth", x: 596, y: 472, label: "r" },
-    nuh: { name: "National University", full: "National University Hospital", cluster: "NUHS", x: 440, y: 488, label: "b" },
-    ntfgh: { name: "Ng Teng Fong", full: "Ng Teng Fong General Hospital", cluster: "NUHS", x: 322, y: 436, label: "b" },
+    woodlands: { name: "Woodlands", full: "Woodlands Hospital", cluster: "NHG Health", x: 433, y: 146, label: "b" },
+    ktph: { name: "Khoo Teck Puat", full: "Khoo Teck Puat Hospital", cluster: "NHG Health", x: 541, y: 147, label: "r" },
+    sengkang: { name: "Sengkang", full: "Sengkang General Hospital", cluster: "SingHealth", x: 676, y: 218, label: "b" },
+    changi: { name: "Changi", full: "Changi General Hospital", cluster: "SingHealth", x: 814, y: 353, label: "b" },
+    ttsh: { name: "Tan Tock Seng", full: "Tan Tock Seng Hospital", cluster: "NHG Health", x: 559, y: 400, label: "b" },
+    sgh: { name: "Singapore General", full: "Singapore General Hospital", cluster: "SingHealth", x: 532, y: 502, label: "r" },
+    nuh: { name: "National University", full: "National University Hospital", cluster: "NUHS", x: 405, y: 467, label: "b" },
+    ntfgh: { name: "Ng Teng Fong", full: "Ng Teng Fong General Hospital", cluster: "NUHS", x: 313, y: 369, label: "b" },
   };
+  // Where simulated patients start: town centres with a rough population weight, [x, y, weight].
+  const TOWNS = [[414, 116, 20], [449, 104, 8], [383, 133, 7], [336, 145, 2.5], [225, 158, 1.2], [496, 87, 10], [535, 133, 22], [309, 244, 19], [373, 261, 14], [324, 327, 16], [213, 339, 26], [304, 369, 8], [360, 418, 9], [446, 459, 10], [500, 494, 15], [550, 499, 3], [569, 366, 12], [564, 327, 9], [559, 280, 16], [618, 317, 12], [667, 278, 23], [680, 226, 25], [707, 197, 19], [815, 273, 15], [803, 324, 27], [766, 393, 28], [663, 408, 12], [608, 428, 10], [545, 403, 5], [434, 378, 8], [709, 447, 5]];
   const TOUR = ["woodlands", "sgh", "changi", "ntfgh", "sengkang", "ttsh", "ktph", "nuh"];
   const STUDIED = "sgh";
   const moving = document.documentElement.classList.contains("motion");
@@ -27,35 +29,27 @@
   view.append(canvas);
 
   /* ---------- Areas ---------- */
-  const areas = [...root.querySelectorAll("path[data-near]")].map((el) => {
-    const points = el.getAttribute("d").slice(1, -1).split("L").map((p) => p.split(" ").map(Number));
-    const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
-    const box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    return { el, points, box, near: el.dataset.near, before: el.dataset.before, north: el.dataset.near === "woodlands", size: Math.sqrt((box[2] - box[0]) * (box[3] - box[1])) };
-  });
-  const north = areas.filter((a) => a.north), rest = areas.filter((a) => !a.north);
-  for (const a of north) {
-    const x = (a.box[0] + a.box[2]) / 2, y = (a.box[1] + a.box[3]) / 2;
-    a.el.style.setProperty("--wave", `${Math.round(Math.hypot(x - 368, y - 198) * 4)}ms`);
-  }
-  const inside = ([x, y], pts) => {
-    let c = false;
-    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++)
-      if (pts[i][1] > y !== pts[j][1] > y && x < ((pts[j][0] - pts[i][0]) * (y - pts[i][1])) / (pts[j][1] - pts[i][1]) + pts[i][0]) c = !c;
-    return c;
-  };
+  const areas = Object.fromEntries([...root.querySelectorAll("path[data-near]")].map((el) => {
+    const near = el.dataset.near;
+    return [near, { el, near, before: el.dataset.before, north: near === "woodlands", shape: new Path2D(el.getAttribute("d")), towns: [] }];
+  }));
   const weighted = (list, weight) => {
     let r = Math.random() * list.reduce((s, v) => s + weight(v), 0);
     return list.find((v) => (r -= weight(v)) <= 0) ?? list[0];
   };
-  const home = (list) => {
-    const a = weighted(list, (v) => v.size);
-    for (let i = 0; i < 30; i++) {
-      const p = [a.box[0] + Math.random() * (a.box[2] - a.box[0]), a.box[1] + Math.random() * (a.box[3] - a.box[1])];
-      if (inside(p, a.points)) return { a, p };
+  const flat = document.createElement("canvas").getContext("2d");
+  const areaAt = (x, y) => Object.values(areas).find((a) => flat.isPointInPath(a.shape, x, y));
+  for (const t of TOWNS) areaAt(t[0], t[1])?.towns.push(t);
+  const home = (towns) => {
+    const t = weighted(towns, (v) => v[2]);
+    for (let i = 0; i < 12; i++) {
+      const r = 44 * Math.sqrt(Math.random()), q = Math.random() * 6.283;
+      const p = [t[0] + r * Math.cos(q), t[1] + r * Math.sin(q)], a = areaAt(...p);
+      if (a) return { a, p };
     }
-    return { a, p: a.points[0] };
+    return { a: areaAt(t[0], t[1]), p: [t[0], t[1]] };
   };
+  const elsewhere = Object.values(areas).filter((a) => !a.north).flatMap((a) => a.towns);
 
   /* ---------- Hospitals ---------- */
   let active = "woodlands", step = 0;
@@ -89,7 +83,7 @@
   };
   const spawn = (d, k) => {
     const focus = Math.random() < (step === 0 ? 0.3 : 0.4);
-    const { a, p } = home(focus ? (step === 0 ? areas.filter((v) => v.near === active) : north) : step === 0 ? areas : rest);
+    const { a, p } = home(focus ? areas[step === 0 ? active : "woodlands"].towns : step === 0 ? TOWNS : elsewhere);
     d.north = a.north;
     send(d, p, choose(a), k);
   };
@@ -143,7 +137,7 @@
       ctx.strokeStyle = colors.accent;
       ctx.lineWidth = 2.5 * unit;
       ctx.beginPath();
-      ctx.arc(368, 198, 20 + k * 230, 0, 6.283);
+      ctx.arc(HOSPITALS.woodlands.x, HOSPITALS.woodlands.y, 20 + k * 230, 0, 6.283);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -193,7 +187,7 @@
       li.querySelector("button").toggleAttribute("aria-current", i === step);
       if (i === step) li.querySelector("button").setAttribute("aria-current", "step");
     });
-    for (const a of areas) a.el.classList.toggle("lit", step === 0 ? a.near === active : step > 1 && a.north);
+    for (const a of Object.values(areas)) a.el.classList.toggle("lit", step === 0 ? a.near === active : step > 1 && a.north);
     for (const [id, h] of Object.entries(HOSPITALS)) h.el.classList.toggle("on", step === 0 ? id === active : id === "woodlands");
     if (step === 2 && was !== 2 && moving) ring = 0;
     for (const d of dots) {
