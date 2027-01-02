@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=6e56429e">
+  <link rel="stylesheet" href="/assets/css/site.css?v=4bbc7c3d">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
@@ -31,7 +31,7 @@
       <a class="brand" href="/">Chris Tan Zheng Jie</a>
       <nav aria-label="Main">
         <a href="/project">Work</a>
-        <a href="/causal-inference">Causal inference</a>
+        <a href="/causal-inference" aria-current="page">Causal inference</a>
         <a href="/#experience">Experience</a>
         <a href="/assets/Resume/Resume.pdf">Resume</a>
       </nav>
@@ -42,7 +42,13 @@
   </header>
   <main id="main">
 <article class="wrap">
-  <header class="page-head"><h1>Moving a game’s first gate from level 30 to 40</h1><p class="lede">Cookie Cats makes players wait at a gate before they can go on. The studio tested moving it later. Keeping it at level 30 is the better choice.</p></header>
+  <header class="page-head"><nav class="strip" aria-label="Causal inference projects">
+    <a href="/causal-inference" class="intro">Introduction</a>
+    <a href="/northern-shift">Northern Shift</a>
+    <a href="/gameab" aria-current="page">Gate 30</a>
+    <a href="/introab">Exposure Trap</a>
+    <a href="/influencer-blind-spot">Influencer Blind Spot</a>
+  </nav><h1>Moving a game’s first gate from level 30 to 40</h1><p class="lede">Cookie Cats makes players wait at a gate before they can go on. The studio tested moving it later. Keeping it at level 30 is the better choice.</p></header>
   <div class="case">
   <dl class="facts">
     <div><dt>Data</dt><dd>90,189 players, split between two versions</dd></div>
@@ -87,7 +93,7 @@
 <p>The gate affects whether people return more than how much they play. To raise activity itself, the studio would need to test something other than gate position.</p>
   </div>
   </div>
-  <nav class="next" aria-label="More work"><a href="/project">All work</a><a href="/introab">Next: ads against public service announcements</a></nav>
+  <nav class="next" aria-label="More work"><a href="/causal-inference">All causal inference projects</a><a href="/introab">Next: Exposure Trap</a></nav>
 </article>
   </main>
   <footer class="site-foot">

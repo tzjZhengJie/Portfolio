@@ -1,4 +1,4 @@
-// Singapore map on the causal inference page. Simulated patients travel to
+// Singapore map on the Northern Shift page. Simulated patients travel to
 // emergency departments, a hospital opens in the north, and the map becomes a
 // treatment area and a comparison area. Nothing here is patient data.
 (() => {
