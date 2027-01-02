@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=7e59f5f0">
+  <link rel="stylesheet" href="/assets/css/site.css?v=41476c07">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
@@ -23,6 +23,7 @@
     }</script>
   <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
   <script src="/assets/js/story.js?v=28358102" defer onerror="document.documentElement.classList.remove('pinned')"></script>
+  <script src="/assets/js/match.js?v=306b498e" defer></script>
   <script src="/assets/js/motion.js?v=6f9fbdc2" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
@@ -134,10 +135,21 @@
     <article class="feature">
       <div>
         <h3><a href="/hackathon">Matching retrenched workers to jobs</a></h3>
-        <p>I led a team of five at the Google-NTU Tech4Tomorrow Hackathon. Our resume-to-job matcher, RetrenchGoWhere, finished second runner-up among 24 teams.</p>
+        <p>I led a team of five at the Google-NTU Tech4Tomorrow Hackathon. Our resume-to-job matcher, RetrenchGoWhere, finished second runner-up among 24 teams. It looks past the old job title to the skills that carry over.</p>
         <p class="tools">BERT, Gemini on Vertex AI, Google Cloud</p>
       </div>
-      <div class="shot"><img src="/images/work/retrenchgowhere.webp" width="1800" height="1060" alt="RetrenchGoWhere start page with fields for job title, industry and resume upload" loading="lazy"></div>
+      <figure class="match" data-match data-phase="5">
+        <svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="p0" viewBox="0 0 28 56"><path d="M14 18c-5.5 0-8.5 3-8.5 8v11.5a2 2 0 0 0 4 0V53a2.3 2.3 0 0 0 4.5 0V41V53a2.3 2.3 0 0 0 4.5 0V37.500a2 2 0 0 0 4 0V26c0-5-3-8-8.500-8z"/><circle cx="14" cy="10" r="5.600"/></symbol><symbol id="p1" viewBox="0 0 28 56"><path d="M14 18c-5.500 0-8 3-8.500 8L4.500 36a1.800 1.800 0 0 0 3.500.5L6.500 44h3.200v9a2.100 2.100 0 0 0 4.100 0h.4a2.100 2.100 0 0 0 4.100 0v-9h3.200L20 36.500a1.800 1.800 0 0 0 3.500-.5L22.500 26c-.5-5-3-8-8.500-8z"/><circle cx="14" cy="10" r="5.600"/><path d="M7.500 10a6.500 6.500 0 0 1 13 0v8h-3l-1-6h-5l-1 6h-3z"/></symbol><symbol id="p2" viewBox="0 0 28 56"><path d="M14 18c-5.5 0-8.5 3-8.5 8v11.5a2 2 0 0 0 4 0V53a2.3 2.3 0 0 0 4.5 0V41V53a2.3 2.3 0 0 0 4.5 0V37.500a2 2 0 0 0 4 0V26c0-5-3-8-8.500-8z"/><circle cx="14" cy="10" r="5.600"/><rect x="21.500" y="36" width="6.500" height="6.500" rx="1"/></symbol><symbol id="p3" viewBox="0 0 28 56"><path d="M14 18c-5.500 0-8 3-8.500 8L4.500 36a1.800 1.800 0 0 0 3.500.5L6.500 44h3.200v9a2.100 2.100 0 0 0 4.100 0h.4a2.100 2.100 0 0 0 4.100 0v-9h3.200L20 36.500a1.800 1.800 0 0 0 3.500-.5L22.500 26c-.5-5-3-8-8.500-8z"/><circle cx="14" cy="10" r="5.600"/><circle cx="14" cy="2.800" r="2.600"/></symbol><symbol id="p4" viewBox="0 0 28 56"><path d="M14 18c-5.5 0-8.5 3-8.5 8v11.5a2 2 0 0 0 4 0V53a2.3 2.3 0 0 0 4.5 0V41V53a2.3 2.3 0 0 0 4.5 0V37.500a2 2 0 0 0 4 0V26c0-5-3-8-8.500-8z"/><circle cx="14" cy="10" r="5.600"/><path d="M7.500 8.500a6.500 6 0 0 1 13 0h3.200v1.700H7.500z"/></symbol><symbol id="p5" viewBox="0 0 28 56"><path d="M14 18c-5.500 0-8 3-8.500 8L4.500 36a1.800 1.800 0 0 0 3.500.5L6.500 44h3.200v9a2.100 2.100 0 0 0 4.100 0h.4a2.100 2.100 0 0 0 4.100 0v-9h3.200L20 36.500a1.800 1.800 0 0 0 3.500-.5L22.500 26c-.5-5-3-8-8.500-8z"/><path d="M14 2.800c-4.800 0-7 3.400-7 7.400 0 4.800-.8 8-2 10.300h18c-1.200-2.300-2-5.500-2-10.300 0-4-2.200-7.400-7-7.400z"/></symbol></svg>
+        <p class="fig-title">Example: an old career leads to a new one</p>
+        <div class="crowd" aria-hidden="true"><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p0"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p1"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p2"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p3"/></svg><svg class="now" viewBox="0 0 28 56" aria-hidden="true"><use href="#p4"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p5"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p0"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p1"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p2"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p5"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p4"/></svg><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p3"/></svg></div>
+        <p class="who"><b>Store manager</b> <span>Leaving retail</span></p>
+        <ul class="has"><li>Leading teams</li><li>Stock planning</li><li>Customer care</li></ul>
+        <svg class="links" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <ul class="fits"><li><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p4"/></svg><small>Logistics</small><b>Warehouse supervisor</b><span>Shares 2 of 3 skills</span></li><li class="best"><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p4"/></svg><small>Healthcare</small><b>Clinic operations lead</b><span>Shares 3 of 3 skills</span></li><li><svg viewBox="0 0 28 56" aria-hidden="true"><use href="#p4"/></svg><small>Finance</small><b>Branch service officer</b><span>Shares 1 of 3 skills</span></li></ul>
+        <p class="course">Course to help them move: <b>Healthcare administration</b></p>
+        <div class="match-controls" hidden><button type="button">Next person</button><button type="button" hidden>Pause motion</button></div>
+        <script type="application/json">[{"spot": 4, "job": "Store manager", "from": "Leaving retail", "skills": ["Leading teams", "Stock planning", "Customer care"], "jobs": [["Logistics", "Warehouse supervisor", [0, 1]], ["Healthcare", "Clinic operations lead", [0, 1, 2]], ["Finance", "Branch service officer", [2]]], "best": 1, "course": "Healthcare administration"}, {"spot": 9, "job": "Bank operations lead", "from": "Leaving finance", "skills": ["Process control", "Reporting", "Audit"], "jobs": [["Energy", "Compliance manager", [0, 1, 2]], ["Technology", "Business analyst", [1]], ["Healthcare", "Records manager", [0, 1]]], "best": 0, "course": "Energy regulation"}, {"spot": 2, "job": "Production engineer", "from": "Leaving manufacturing", "skills": ["Quality checks", "Machine upkeep", "Site safety"], "jobs": [["Food", "Quality manager", [0]], ["Property", "Facilities manager", [1, 2]], ["Transport", "Rail maintenance lead", [0, 1, 2]]], "best": 2, "course": "Rail systems"}, {"spot": 7, "job": "Travel planner", "from": "Leaving tourism", "skills": ["Booking systems", "Scheduling", "Customer care"], "jobs": [["Events", "Event coordinator", [1, 2]], ["Healthcare", "Patient services lead", [0, 1, 2]], ["Technology", "Support specialist", [2]]], "best": 1, "course": "Patient communication"}]</script>
+      </figure>
     </article>
   </div>
   <h3 class="browse">Browse by area</h3>
