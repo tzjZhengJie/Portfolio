@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Influencer Blind Spot | Chris Tan Zheng Jie</title>
+  <meta name="description" content="How influencer accounts hid the right audience for a Binance campaign.">
+  <link rel="canonical" href="https://chriszj.com/influencer-blind-spot">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Influencer Blind Spot | Chris Tan Zheng Jie">
+  <meta property="og:description" content="How influencer accounts hid the right audience for a Binance campaign.">
+  <meta property="og:url" content="https://chriszj.com/influencer-blind-spot">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=4bbc7c3d">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
+      document.documentElement.classList.add("motion");
+      // The pinned home story needs room for the whole introduction.
+      if (innerHeight >= (innerWidth <= 768 ? 650 : 700)) document.documentElement.classList.add("pinned");
+    }</script>
+  <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
+  <script src="/assets/js/motion.js?v=bb7c95e2" defer onerror="document.documentElement.classList.remove('motion')"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference" aria-current="page">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/assets/Resume/Resume.pdf">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<article class="wrap">
+  <header class="page-head"><nav class="strip" aria-label="Causal inference projects">
+    <a href="/causal-inference" class="intro">Introduction</a>
+    <a href="/northern-shift">Northern Shift</a>
+    <a href="/gameab">Gate 30</a>
+    <a href="/introab">Exposure Trap</a>
+    <a href="/influencer-blind-spot" aria-current="page">Influencer Blind Spot</a>
+  </nav><h1>Why the users who followed the most were the wrong target</h1><p class="lede">A Binance campaign needed an audience. The obvious choice was the group that followed the most accounts, and that group was misleading.</p></header>
+  <div class="case">
+  <dl class="facts">
+    <div><dt>Where</dt><dd>Binance, Super App</dd></div>
+    <div><dt>Method</dt><dd>Segmentation by following behaviour</dd></div>
+    <div><dt>Tools</dt><dd>SQL</dd></div>
+  </dl>
+  <div class="prose">
+<p class="note"><strong>Target the middle group.</strong> I left out the users who followed the most accounts and prioritised the medium group. Following became a core campaign requirement, and the campaign team still uses it.</p>
+<h2>The obvious answer</h2>
+<p>I ranked users by how many accounts they followed and split them into groups, for core and non-core users. Users who follow more look more engaged, so the top group seems like the natural target.</p>
+<h2>What was hiding in it</h2>
+<p>Influencer accounts sat in that top group. Their following behaviour comes from being influencers, so it says little about how an ordinary user would respond to a campaign. Any comparison with that group mixes the two together.</p>
+<h2>What I did about it</h2>
+<p>I excluded the top group and made the medium group the priority. These users already followed some accounts, without influencer accounts distorting the picture.</p>
+<h2>What happened</h2>
+<p>Daily active users rose 2% and next-day retention rose one percentage point over the three-month campaign. I read those as what happened during the campaign, not as proof of what caused it.</p>
+  </div>
+  </div>
+  <nav class="next" aria-label="More work"><a href="/causal-inference">All causal inference projects</a><a href="/causal-inference#drift-lab">Next: Introduction to causal inference</a></nav>
+</article>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/assets/Resume/Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

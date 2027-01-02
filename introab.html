@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=6e56429e">
+  <link rel="stylesheet" href="/assets/css/site.css?v=4bbc7c3d">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
@@ -31,7 +31,7 @@
       <a class="brand" href="/">Chris Tan Zheng Jie</a>
       <nav aria-label="Main">
         <a href="/project">Work</a>
-        <a href="/causal-inference">Causal inference</a>
+        <a href="/causal-inference" aria-current="page">Causal inference</a>
         <a href="/#experience">Experience</a>
         <a href="/assets/Resume/Resume.pdf">Resume</a>
       </nav>
@@ -42,7 +42,13 @@
   </header>
   <main id="main">
 <article class="wrap">
-  <header class="page-head"><h1>Do ads convert better than public service announcements?</h1><p class="lede">Most people in this experiment saw ads. A smaller group saw public service announcements (PSAs) in the same slots. Ads did better, by a small margin.</p></header>
+  <header class="page-head"><nav class="strip" aria-label="Causal inference projects">
+    <a href="/causal-inference" class="intro">Introduction</a>
+    <a href="/northern-shift">Northern Shift</a>
+    <a href="/gameab">Gate 30</a>
+    <a href="/introab" aria-current="page">Exposure Trap</a>
+    <a href="/influencer-blind-spot">Influencer Blind Spot</a>
+  </nav><h1>Do ads convert better than public service announcements?</h1><p class="lede">Most people in this experiment saw ads. A smaller group saw public service announcements (PSAs) in the same slots. Ads did better, by a small margin.</p></header>
   <div class="case">
   <dl class="facts">
     <div><dt>Data</dt><dd>588,101 users before cleaning</dd></div>
@@ -83,7 +89,7 @@
 <p>Keep the ads, and run a separate test that randomises how many each person sees. I explain the reasoning on the <a href="/causal-inference">causal inference page</a>.</p>
   </div>
   </div>
-  <nav class="next" aria-label="More work"><a href="/project">All work</a><a href="/Crimerate">Next: assault rates across US states</a></nav>
+  <nav class="next" aria-label="More work"><a href="/causal-inference">All causal inference projects</a><a href="/influencer-blind-spot">Next: Influencer Blind Spot</a></nav>
 </article>
   </main>
   <footer class="site-foot">
