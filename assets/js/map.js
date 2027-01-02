@@ -1,6 +1,7 @@
 // Singapore map on the Northern Shift page. Simulated patients travel to
 // emergency departments, a hospital opens in the north, and the map becomes a
-// treatment area and a comparison area. Nothing here is patient data.
+// treatment area (the north) and a control area (around Singapore General
+// Hospital). The other areas are left out. Nothing here is patient data.
 (() => {
   const root = document.querySelector("[data-map]");
   if (!root) return;
@@ -83,8 +84,9 @@
   };
   const spawn = (d, k) => {
     const focus = Math.random() < (step === 0 ? 0.3 : 0.4);
-    const { a, p } = home(focus ? areas[step === 0 ? active : "woodlands"].towns : step === 0 ? TOWNS : elsewhere);
+    const { a, p } = home(focus ? areas[step === 0 ? active : "woodlands"].towns : step === 0 ? TOWNS : step === 3 && Math.random() < 0.6 ? areas[STUDIED].towns : elsewhere);
     d.north = a.north;
+    d.control = a.near === STUDIED;
     send(d, p, choose(a), k);
   };
   const dots = Array.from({ length: innerWidth < 760 ? 190 : 340 }, () => ({}));
@@ -115,11 +117,11 @@
     for (const d of dots) {
       if (!d.from) continue;
       const blue = step === 0 ? d.to === active : d.north;
-      const counted = step < 3 || d.to === STUDIED;
+      const counted = step < 3 || (d.to === STUDIED && (d.north || d.control));
       const [x, y] = spot(d, d.k), [tx, ty] = spot(d, Math.max(0, d.k - 0.07));
       const fade = Math.min(1, d.k * 8, (1 - d.k) * 10);
       ctx.fillStyle = ctx.strokeStyle = blue ? colors.accent : colors.control;
-      ctx.globalAlpha = fade * (counted ? (blue ? 1 : 0.75) : 0.12);
+      ctx.globalAlpha = fade * (counted ? (blue || step === 3 ? 1 : 0.75) : 0.07);
       ctx.beginPath();
       ctx.arc(x, y, (blue ? 2.5 : 2) * unit, 0, 6.283);
       ctx.fill();
@@ -154,7 +156,7 @@
   const trace = (a, from = 0, to = WEEKS) => a.slice(from, to).map((v, i) => `${i ? "L" : "M"}${px(i + from).toFixed(1)} ${py(v).toFixed(1)}`).join("");
   const back = seen.map((v, t) => `L${px(t).toFixed(1)} ${py(v).toFixed(1)}`).slice(EVENT).reverse().join("");
   const mid = (py(expected[WEEKS - 1]) + py(seen[WEEKS - 1])) / 2;
-  plot.innerHTML = `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Simulated weekly emergency visits to Singapore General Hospital. Visits from the north and from everywhere else move together until a hospital opens in the north. Visits from the north then fall 30% below the expected path, while visits from everywhere else carry on.">
+  plot.innerHTML = `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Simulated weekly emergency visits to Singapore General Hospital. Visits from the north and from the area around the hospital move together until a hospital opens in the north. Visits from the north then fall 30% below the expected path, while visits from the area around the hospital carry on.">
     <line class="grid" x1="4" x2="294" y1="${PH - 24}" y2="${PH - 24}"/>
     <text x="4" y="${PH - 6}">Week 1</text><text x="294" y="${PH - 6}" text-anchor="end">Week 52</text>
     <g class="late"><line class="event" x1="${px(EVENT - 0.5)}" x2="${px(EVENT - 0.5)}" y1="16" y2="${PH - 24}"/><text x="${px(EVENT - 0.5)}" y="10" text-anchor="middle">Woodlands opens</text></g>
@@ -188,7 +190,11 @@
       if (i === step) li.querySelector("button").setAttribute("aria-current", "step");
     });
     for (const a of Object.values(areas)) a.el.classList.toggle("lit", step === 0 ? a.near === active : step > 1 && a.north);
-    for (const [id, h] of Object.entries(HOSPITALS)) h.el.classList.toggle("on", step === 0 ? id === active : id === "woodlands");
+    areas[STUDIED].el.classList.toggle("control", step === 3);
+    for (const [id, h] of Object.entries(HOSPITALS)) {
+      h.el.classList.toggle("on", step === 0 ? id === active : id === "woodlands");
+      h.el.classList.toggle("out", step === 3 && id !== "woodlands" && id !== STUDIED);
+    }
     if (step === 2 && was !== 2 && moving) ring = 0;
     for (const d of dots) {
       if (!d.from) continue;
