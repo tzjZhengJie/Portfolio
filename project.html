@@ -14,16 +14,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=9cf15253">
+  <link rel="stylesheet" href="/assets/css/site.css?v=2270ec1f">
   <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
       document.documentElement.classList.add("motion");
       // The pinned home story needs room for the whole introduction.
-      if (innerHeight >= (innerWidth <= 768 ? 650 : 700)) document.documentElement.classList.add("pinned");
+      if (innerHeight >= (innerWidth < 375 ? 760 : innerWidth <= 768 ? 650 : 700)) document.documentElement.classList.add("pinned");
     }</script>
   <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
   <script src="/assets/js/areas.js?v=86987a2c" defer></script>
-  <script src="/assets/js/motion.js?v=bb7c95e2" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="/assets/js/motion.js?v=6f9fbdc2" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,6 @@
       <nav aria-label="Main">
         <a href="/project" aria-current="page">Work</a>
         <a href="/causal-inference">Causal inference</a>
-        <a href="/#experience">Experience</a>
         <a href="/resume">Resume</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch theme">
