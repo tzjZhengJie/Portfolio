@@ -7,7 +7,7 @@ Chris Tan Zheng Jie's data analyst portfolio. Plain HTML, CSS and JavaScript wit
 - `assets/js/did.js` draws the difference-in-differences chart. Its data is simulated.
 - `assets/js/areas.js` filters the work page by area.
 - `assets/js/runs.js` runs the query tabs on the text-to-SQL page.
-- `assets/js/map.js` runs the Singapore map on the causal inference page. Every dot is simulated. The area shapes in the page are simplified from react-singapore-map (MIT, Copyright (c) 2025 hoangdaicntt).
+- `assets/js/map.js` runs the Singapore map on the causal inference page. Every dot is simulated. The coastline is simplified from @react-map/singapore (MIT, by shubhexists), lined up against OpenStreetMap, and split by straight-line distance to each hospital.
 - `assets/js/motion.js` holds the home page scroll story, scroll reveals and page transitions. It does nothing when a visitor asks for reduced motion. On short screens the home page shows the static chart instead of the scroll story.
 - `assets/Resume/Resume.pdf` is the public resume. Replace it in place, and keep phone numbers out of it.
 
