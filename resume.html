@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume of Chris Tan Zheng Jie, data analyst</title>
+  <meta name="description" content="Resume of Chris Tan Zheng Jie: data analyst at Singapore General Hospital, previously Binance. Causal inference, SQL pipelines and dashboards.">
+  <link rel="canonical" href="https://chriszj.com/resume">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Resume of Chris Tan Zheng Jie, data analyst">
+  <meta property="og:description" content="Resume of Chris Tan Zheng Jie: data analyst at Singapore General Hospital, previously Binance. Causal inference, SQL pipelines and dashboards.">
+  <meta property="og:url" content="https://chriszj.com/resume">
+  <meta property="og:image" content="https://chriszj.com/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=9cf15253">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 480) {
+      document.documentElement.classList.add("motion");
+      // The pinned home story needs room for the whole introduction.
+      if (innerHeight >= (innerWidth <= 768 ? 650 : 700)) document.documentElement.classList.add("pinned");
+    }</script>
+  <script src="/assets/js/site.js?v=3c3c67e4" defer></script>
+  <script src="/assets/js/resume.js?v=2a5c5b0d" defer></script>
+  <script src="/assets/js/motion.js?v=bb7c95e2" defer onerror="document.documentElement.classList.remove('motion')"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Chris Tan Zheng Jie</a>
+      <nav aria-label="Main">
+        <a href="/project">Work</a>
+        <a href="/causal-inference">Causal inference</a>
+        <a href="/#experience">Experience</a>
+        <a href="/resume" aria-current="page">Resume</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch theme">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<div class="wrap resume" data-resume>
+  <header class="page-head">
+    <h1>Resume</h1>
+    <p class="lede">I’m a data analyst who has worked on social and payments products and in hospital operations. I take a question from the business, build the SQL pipeline behind it, and present the answer to senior leaders, up to the C-suite.</p>
+    <div class="actions"><a class="btn solid" href="/assets/Resume/Resume.pdf" download="Chris-Tan-Zheng-Jie-Resume.pdf">Download PDF</a><a class="btn" href="https://www.linkedin.com/in/tan-zheng-jie/">LinkedIn</a><a class="btn" href="https://github.com/tzjZhengJie">GitHub</a></div>
+  </header>
+
+  <div class="skill-filter" role="group" aria-labelledby="pick-skill" hidden>
+    <p id="pick-skill">Pick a skill to see where I used it</p>
+    <div class="tabs"><button type="button" value="" aria-pressed="true">Everything</button><button type="button" value="sql" aria-pressed="false">SQL</button><button type="button" value="pipelines" aria-pressed="false">Pipelines</button><button type="button" value="dashboards" aria-pressed="false">Dashboards</button><button type="button" value="causal" aria-pressed="false">Causal inference</button><button type="button" value="segments" aria-pressed="false">Segmentation</button><button type="button" value="root" aria-pressed="false">Root cause analysis</button><button type="button" value="payments" aria-pressed="false">Payments</button><button type="button" value="llm" aria-pressed="false">Language models</button></div>
+    <p class="muted small" role="status"></p>
+  </div>
+
+  <section class="section" aria-labelledby="r-exp">
+    <h2 id="r-exp">Experience</h2>
+    <div class="jobs">
+      <article class="job">
+        <p class="muted">Sept 2026 to present</p>
+        <div class="job-body">
+          <h3>Singapore General Hospital</h3>
+          <p class="muted">Analyst, Data Science, Strategy Management Analytics</p>
+          <ul class="bullets">
+  <li data-s="causal"><b>Measured how many patients a new hospital drew away.</b> I designed a difference-in-differences study on about 450,000 emergency visits over four years, with ambulance routing as a negative control. Critical walk-ins from the north fell by about 30%, and senior leadership used the finding for emergency capacity strategy. <a href="/northern-shift">See Northern Shift</a></li>
+  <li data-s="segments"><b>Showed that a long-stay metric could not be acted on.</b> Across more than 1,500 long-stay patients and 24 weekly snapshots, about 96% of those flagged were unfit throughout their stay. I built an unfit score, compared it with the Ministry of Health definition and presented it to the C-suite, which supported retiring the metric.</li>
+  <li data-s="dashboards root"><b>Replaced static Excel reports with Tableau.</b> I gathered requirements, wrote the data specs and delivered dashboards that track KPIs automatically and drill down to individual IDs.</li>
+</ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="muted">Feb 2025 to Sept 2025</p>
+        <div class="job-body">
+          <h3>Binance</h3>
+          <p class="muted">Data Analyst</p>
+          <ul class="bullets">
+  <li data-s="dashboards"><b>Led KPI standardisation for the Super App,</b> which has more than 4 million active users. I aligned definitions across chat, communities and payments in three business units, and the dashboards were adopted for management reporting.</li>
+  <li data-s="sql segments"><b>Found the right audience for a campaign.</b> I segmented users by following behaviour in SQL and left out the top group, which influencer accounts distorted. Over the three-month campaign, daily active users rose 2% and next-day retention rose one percentage point. <a href="/influencer-blind-spot">See Influencer Blind Spot</a></li>
+  <li data-s="root"><b>Traced a sharp fall in seven-day retention</b> to seasonal traffic and a change in user mix, behind a 15% drop in daily active users. I recommended retention campaigns, and retention later recovered to its earlier level.</li>
+  <li data-s="sql pipelines"><b>Cut three hours from content business pipelines</b> by optimising Spark SQL on Hive and Hadoop and the Airflow jobs around it.</li>
+  <li data-s="root pipelines"><b>Fixed campaign reporting discrepancies</b> by tracing them back to upstream data model changes with Engineering and Product.</li>
+  <li data-s="sql pipelines"><b>Automated weekly campaign ROI reporting</b> with Google Sheets, Hive and SQL, which saved more than an hour of manual work.</li>
+</ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="muted">Nov 2024 to Feb 2025</p>
+        <div class="job-body">
+          <h3>Binance</h3>
+          <p class="muted">Data Analyst, Payment Operations, Early Career Program</p>
+          <ul class="bullets">
+  <li data-s="payments"><b>Detected abuse in cross-border payments between customers.</b> The fee loopholes I found contributed to policy updates and better automated risk scoring.</li>
+  <li data-s="payments"><b>Found where customers dropped out of merchant payments,</b> in data averaging more than $200 million a day. The findings informed the product roadmap, including the Binance Card.</li>
+  <li data-s="payments"><b>Modelled the return on monthly Red Packet campaigns</b> to guide future promotional spend.</li>
+  <li data-s="pipelines"><b>Rebuilt legacy tables</b> that were unused, heavy on resources or out of step with current metric definitions.</li>
+</ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="r-proj">
+    <h2 id="r-proj">Independent projects</h2>
+    <div class="jobs">
+      <article class="job">
+        <p class="muted">Oct 2025 to present</p>
+        <div class="job-body">
+          <h3>Text-to-SQL analyst</h3>
+          <ul class="bullets">
+  <li data-s="sql llm"><b>Built a pipeline that answers business questions in plain English.</b> It retrieves the right metric, plans the query, profiles live data and corrects itself, for questions on retention, churn and revenue. <a href="/text-to-sql">See how it works</a></li>
+  <li data-s="llm"><b>Put the cheapest checks first.</b> Metric contracts and rules run before the language model check, each with its own retry budget, which limits wrong queries and the cost per question.</li>
+</ul>
+          <p class="more"><a href="/project">See all my work</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="r-edu">
+    <h2 id="r-edu">Education and certifications</h2>
+    <div class="jobs">
+      <article class="job">
+        <p class="muted">Aug 2021 to Jul 2024</p>
+        <div class="job-body">
+          <h3>Nanyang Technological University</h3>
+          <p class="muted">Bachelor of Engineering (Honours), Electrical and Electronic Engineering</p>
+          <ul class="bullets">
+            <li>Specialised in info-communication engineering: data intelligence and processing</li>
+            <li>Studied database systems, AI and data mining, pattern recognition and deep learning, and machine learning design</li>
+            <li>Second runner-up at the Google and NTU Tech4Tomorrow Hackathon. <a href="/hackathon">See the project</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <p class="muted">2023 to 2026</p>
+        <div class="job-body">
+          <h3>Certifications</h3>
+          <ul class="bullets">
+            <li>Data Engineering, DeepLearning.AI on Coursera, 2026</li>
+            <li>Statistics for Data Science and Business Analysis, Udemy, 2025</li>
+            <li>Google Advanced Data Analytics, Coursera, 2023</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="r-skills">
+    <h2 id="r-skills">Skills</h2>
+    <table class="ledger stack skills">
+      <thead><tr><th scope="col">Area</th><th scope="col">What I use</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Analysis</th><td>SQL (PostgreSQL, MySQL, Spark SQL), Python (Pandas, PySpark, NumPy, Matplotlib, Seaborn), A/B testing, quasi-experiments, data modelling</td></tr>
+        <tr><th scope="row">Dashboards</th><td>Tableau, Power BI, Excel</td></tr>
+        <tr><th scope="row">Pipelines</th><td>Hadoop and Hive, Spark SQL, Airflow, ETL and ELT, data warehousing, Make.com, REST APIs, Git</td></tr>
+        <tr><th scope="row">Languages</th><td>English and Mandarin, both fluent</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <h2>Have a question your dashboards can’t answer?</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/tan-zheng-jie/">Message me on LinkedIn</a></li>
+        <li><a href="https://github.com/tzjZhengJie">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tan.zheng.jie/vizzes">Tableau Public</a></li>
+        <li><a href="/resume">Resume</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

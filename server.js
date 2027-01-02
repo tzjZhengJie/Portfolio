@@ -12,6 +12,7 @@ const pages = {
   '/northern-shift': 'northern-shift.html',
   '/influencer-blind-spot': 'influencer-blind-spot.html',
   '/text-to-sql': 'text-to-sql.html',
+  '/resume': 'resume.html',
   '/project': 'project.html',
   '/statistics': 'statistics.html',
   '/aiml': 'aiml.html',
